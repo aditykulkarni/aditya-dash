@@ -79,7 +79,7 @@ private fun RideTotals(rides: List<Ride>) {
 private fun Stat(value: String, label: String) {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         Text(value, color = Gold, fontSize = 22.sp, fontWeight = FontWeight.Bold, fontFamily = GeistFamily)
-        Text(label, color = TextLo, fontSize = 12.sp, fontFamily = GeistFamily)
+        Text(label, color = TextLo, fontSize = 14.sp, fontFamily = GeistFamily)
     }
 }
 
@@ -105,7 +105,7 @@ private fun RideCard(ride: Ride, onDelete: () -> Unit) {
                     Text(fmtDate(ride.startMs), color = TextHi, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, fontFamily = GeistFamily)
                     Text(
                         "${fmtTime(ride.startMs)} – ${fmtTime(ride.endMs)}",
-                        color = TextLo, fontSize = 12.sp, fontFamily = GeistFamily,
+                        color = TextLo, fontSize = 14.sp, fontFamily = GeistFamily,
                     )
                 }
                 Text("%.1f km".format(ride.distanceKm), color = Gold, fontSize = 18.sp, fontWeight = FontWeight.Bold, fontFamily = GeistFamily)
@@ -130,8 +130,8 @@ private fun RideCard(ride: Ride, onDelete: () -> Unit) {
 @Composable
 private fun MiniStat(value: String, label: String) {
     Column(horizontalAlignment = Alignment.Start) {
-        Text(value, color = TextHi, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, fontFamily = GeistFamily)
-        Text(label, color = TextLo, fontSize = 11.sp, fontFamily = GeistFamily)
+        Text(value, color = TextHi, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, fontFamily = GeistFamily)
+        Text(label, color = TextLo, fontSize = 13.sp, fontFamily = GeistFamily)
     }
 }
 
@@ -174,7 +174,7 @@ private fun EmptyRides() {
             Spacer(Modifier.height(6.dp))
             Text(
                 "Connect to your dash to start a ride — it's saved automatically when you disconnect.",
-                color = TextLo, fontSize = 13.sp,
+                color = TextLo, fontSize = 15.sp,
                 modifier = Modifier.padding(horizontal = 8.dp),
             )
         }

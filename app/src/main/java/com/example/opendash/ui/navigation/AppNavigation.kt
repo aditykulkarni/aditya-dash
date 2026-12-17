@@ -315,14 +315,14 @@ private fun OpenDashBottomNav(
                     Icon(
                         tab.icon,
                         contentDescription = tab.label,
-                        modifier = Modifier.size(23.dp),
+                        modifier = Modifier.size(28.dp),
                     )
                 },
                 label = {
                     Text(
                         tab.label,
-                        fontSize = 10.5.sp,
-                        fontWeight = FontWeight.SemiBold,
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.Bold,
                         fontFamily = GeistFamily,
                     )
                 },

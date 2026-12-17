@@ -190,14 +190,15 @@ fun SettingsScreen(
                 OpenDashIconBtn(
                     icon = OpenDashIcons.ChevronLeft,
                     onClick = { page = MorePage.ROOT },
+                    contentDescription = "Back",
                     modifier = Modifier.padding(end = 10.dp),
                 )
             }
             Text(
                 page.title,
                 color = MaterialTheme.colorScheme.onBackground,
-                fontSize = 26.sp,
-                fontWeight = FontWeight.Medium,
+                fontSize = 28.sp,
+                fontWeight = FontWeight.Bold,
                 fontFamily = GeistFamily,
                 modifier = Modifier.weight(1f),
             )
@@ -208,8 +209,8 @@ fun SettingsScreen(
             var crashText by remember { mutableStateOf(com.example.opendash.util.CrashLog.read(ctx)) }
             crashText?.let { crash ->
                 SettingsGroup(padding = 14.dp) {
-                    Text("The app closed unexpectedly last time", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.5.sp, fontWeight = FontWeight.SemiBold, fontFamily = GeistFamily)
-                    Text(crash.lineSequence().drop(4).firstOrNull().orEmpty(), color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp, maxLines = 3, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(vertical = 6.dp))
+                    Text("The app closed unexpectedly last time", color = MaterialTheme.colorScheme.onSurface, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, fontFamily = GeistFamily)
+                    Text(crash.lineSequence().drop(4).firstOrNull().orEmpty(), color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 14.sp, maxLines = 3, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(vertical = 6.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         OpenDashBtn(
                             "Share details",
@@ -275,7 +276,7 @@ fun SettingsScreen(
                 control = { SettingsToggle(autoConnect) { autoConnect = it } })
             SettingsDivider(Modifier.padding(horizontal = 6.dp))
             SettingRow(OpenDashIcons.Zap, "Stream quality", "Balanced · saves battery",
-                control = { Icon(OpenDashIcons.ChevronRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(18.dp)) }, last = true)
+                control = { Icon(OpenDashIcons.ChevronRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(26.dp)) }, last = true)
         }
 
         SectionLabel("During a ride")
@@ -376,7 +377,7 @@ fun SettingsScreen(
                                     Text(
                                         variant.theme,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        fontSize = 12.sp,
+                                        fontSize = 14.sp,
                                         maxLines = 1,
                                         overflow = TextOverflow.Ellipsis,
                                     )
@@ -433,14 +434,14 @@ fun SettingsScreen(
                             else -> "Gallery ${dashUi.wallpaperGalleryIndex + 1} of ${dashUi.wallpaperGalleryCount}"
                         },
                         color = MaterialTheme.colorScheme.onSurface,
-                        fontSize = 14.5.sp,
+                        fontSize = 16.sp,
                         fontWeight = FontWeight.SemiBold,
                         fontFamily = GeistFamily,
                     )
                     Text(
                         "Up to 5 images, GIFs, or videos. Videos are capped at 8 fps. Use joystick left/right while idle.",
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        fontSize = 12.sp,
+                        fontSize = 14.sp,
                         modifier = Modifier.padding(top = 2.dp),
                     )
                 }
@@ -449,7 +450,7 @@ fun SettingsScreen(
                 Text(
                     error,
                     color = Alert,
-                    fontSize = 12.sp,
+                    fontSize = 14.sp,
                     modifier = Modifier.padding(top = 10.dp),
                 )
             }
@@ -665,7 +666,7 @@ fun SettingsScreen(
 
         Text(
             "Aditya Dash v${BuildConfig.VERSION_NAME} · ${if (!auth.syncAvailable) "local only" else if (auth.isSignedIn) "sync on" else "sync off"}",
-            color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp, fontFamily = GeistMonoFamily,
+            color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp, fontFamily = GeistMonoFamily,
             modifier = Modifier.align(Alignment.CenterHorizontally).padding(top = 10.dp),
         )
     }
@@ -729,7 +730,7 @@ private fun MoreRow(
     sub: String,
     last: Boolean = false,
     control: @Composable () -> Unit = {
-        Icon(OpenDashIcons.ChevronRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(18.dp))
+        Icon(OpenDashIcons.ChevronRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(26.dp))
     },
     onClick: (() -> Unit)? = null,
 ) {
@@ -792,7 +793,7 @@ private fun MoreInformationPage(page: MorePage, onBack: () -> Unit) {
         sections.forEach { (title, body) ->
             SettingsGroup(modifier = Modifier.padding(bottom = 12.dp), padding = 16.dp) {
                 Text(title, color = MaterialTheme.colorScheme.onSurface, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, fontFamily = GeistFamily)
-                Text(body, color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp, modifier = Modifier.padding(top = 6.dp))
+                Text(body, color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 15.sp, modifier = Modifier.padding(top = 6.dp))
             }
         }
     }
@@ -802,11 +803,11 @@ private fun MoreInformationPage(page: MorePage, onBack: () -> Unit) {
 private fun SectionLabel(label: String) {
     Text(
         label,
-        color = MaterialTheme.colorScheme.primary,
-        fontSize = 13.sp,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        fontSize = 17.sp,
         fontWeight = FontWeight.SemiBold,
         fontFamily = GeistFamily,
-        modifier = Modifier.padding(top = 22.dp, bottom = 9.dp, start = 2.dp),
+        modifier = Modifier.padding(top = 24.dp, bottom = 10.dp, start = 4.dp),
     )
 }
 
@@ -823,14 +824,15 @@ private fun SettingRow(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
             .fillMaxWidth()
+            .heightIn(min = 68.dp)
             .let { if (onClick != null) it.clickable(onClick = onClick) else it }
-            .padding(horizontal = 12.dp, vertical = 13.dp),
+            .padding(horizontal = 14.dp, vertical = 12.dp),
     ) {
-        SettingsIconBubble(icon, modifier = Modifier.size(42.dp))
+        SettingsIconBubble(icon, modifier = Modifier.size(46.dp))
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f)) {
-            Text(title, color = MaterialTheme.colorScheme.onSurface, fontSize = 14.5.sp, fontWeight = FontWeight.SemiBold, fontFamily = GeistFamily)
-            if (sub != null) Text(sub, color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp, modifier = Modifier.padding(top = 2.dp), maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(title, color = MaterialTheme.colorScheme.onSurface, fontSize = 17.sp, fontWeight = FontWeight.SemiBold, fontFamily = GeistFamily)
+            if (sub != null) Text(sub, color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 15.sp, modifier = Modifier.padding(top = 2.dp), maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
         control()
     }

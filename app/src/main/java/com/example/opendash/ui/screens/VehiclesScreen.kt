@@ -145,7 +145,7 @@ private fun VehicleBlock(
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f)) {
             Text(vehicle.title, color = MaterialTheme.colorScheme.primary, fontSize = 16.5.sp, fontWeight = FontWeight.SemiBold, fontFamily = GeistFamily)
-            if (vehicle.nickname.isNotBlank()) Text(vehicle.nickname, color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp, modifier = Modifier.padding(top = 2.dp))
+            if (vehicle.nickname.isNotBlank()) Text(vehicle.nickname, color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 15.sp, modifier = Modifier.padding(top = 2.dp))
             Spacer(Modifier.height(14.dp))
             VehicleMeta("PUC", vehicle.puc, alert = vehicle.puc.isProblemValue())
             VehicleMeta("Insurance", vehicle.insurance, alert = vehicle.insurance.isProblemValue())
@@ -170,10 +170,10 @@ private fun VehicleBlock(
 @Composable
 private fun VehicleMeta(label: String, value: String, alert: Boolean = false) {
     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(vertical = 4.dp)) {
-        Text(label, color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp, modifier = Modifier.width(90.dp))
-        Text(":", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp)
+        Text(label, color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 15.sp, modifier = Modifier.width(90.dp))
+        Text(":", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 15.sp)
         Spacer(Modifier.width(8.dp))
-        Text(value, color = if (alert) Alert else MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp)
+        Text(value, color = if (alert) Alert else MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 15.sp)
     }
 }
 
@@ -263,7 +263,7 @@ private fun VehicleDateFields(
     onMonth: (String) -> Unit,
     onYear: (String) -> Unit,
 ) {
-    Text(label, color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.5.sp, modifier = Modifier.padding(top = 12.dp, bottom = 2.dp))
+    Text(label, color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 14.5.sp, modifier = Modifier.padding(top = 12.dp, bottom = 2.dp))
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
         VehicleTextField(day, onDay, "DD", Modifier.weight(0.8f), KeyboardType.Number)
         VehicleTextField(month, onMonth, "MMM", Modifier.weight(1.1f), KeyboardType.Text)

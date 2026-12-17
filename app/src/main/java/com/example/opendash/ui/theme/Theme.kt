@@ -39,11 +39,12 @@ data class OpenDashThemeVariant(
         "Kamet White" -> colors[3]
         "Slate Himalayan Salt", "Slate Poppy Blue" -> colors[2]
         "Kaza Brown" -> colors[3]
+        "Sunlight Black" -> Color(0xFFC4BEB3)
         else -> lerp(background, text, 0.68f)
     }
-    val surfaceLow: Color get() = lerp(background, text, 0.055f)
-    val surface: Color get() = lerp(background, text, 0.095f)
-    val surfaceHigh: Color get() = lerp(background, text, 0.15f)
+    val surfaceLow: Color get() = if (name == "Sunlight Black") Color(0xFF0D0D0D) else lerp(background, text, 0.055f)
+    val surface: Color get() = if (name == "Sunlight Black") Color(0xFF141414) else lerp(background, text, 0.095f)
+    val surfaceHigh: Color get() = if (name == "Sunlight Black") Color(0xFF1F1F1F) else lerp(background, text, 0.15f)
     val accent: Color get() = when (name) {
         "Slate Himalayan Salt", "Slate Poppy Blue" -> colors[4]
         "Kamet White" -> colors[3]
@@ -57,6 +58,11 @@ data class OpenDashThemeVariant(
 }
 
 val OpenDashThemeVariants = listOf(
+    OpenDashThemeVariant(
+        name = "Sunlight Black",
+        theme = "Pure black, bright text, amber accent (best in sun)",
+        colors = listOf(0xFF000000, 0xFF1C1C1C, 0xFFC98A2A, 0xFFFFB547, 0xFFFFB547, 0xFFF5F2EC).map(::Color),
+    ),
     OpenDashThemeVariant(
         name = "Dynamic Wallpaper",
         theme = "Android wallpaper colours",
@@ -102,7 +108,7 @@ val OpenDashThemeVariants = listOf(
 object OpenDashThemeController {
     private const val PREFS = "appearance"
     private const val KEY_VARIANT = "theme_variant"
-    val defaultVariant = OpenDashThemeVariants.first { it.name == "Hanle Black" }
+    val defaultVariant = OpenDashThemeVariants.first { it.name == "Sunlight Black" }
 
     private val _variant = MutableStateFlow(defaultVariant)
     val variant = _variant.asStateFlow()
@@ -194,8 +200,8 @@ private fun openDashColorScheme(variant: OpenDashThemeVariant): ColorScheme = da
     surfaceContainerHighest = variant.surfaceHigh,
     surfaceVariant     = variant.surfaceHigh,
     onSurfaceVariant   = variant.textMid,
-    outline            = variant.textMid.copy(alpha = 0.28f),
-    outlineVariant     = variant.textMid.copy(alpha = 0.14f),
+    outline            = variant.textMid.copy(alpha = 0.45f),
+    outlineVariant     = variant.textMid.copy(alpha = 0.22f),
     error              = Alert,
     onError            = variant.text,
     errorContainer     = Alert.copy(alpha = 0.16f),

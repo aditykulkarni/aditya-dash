@@ -90,7 +90,7 @@ fun GarageScreen(
             Text(
                 "${"%,d".format(ui.odometerKm)} km on odometer",
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                fontSize = 13.sp,
+                fontSize = 15.sp,
                 modifier = Modifier.padding(top = 2.dp),
             )
         }
@@ -106,7 +106,7 @@ fun GarageScreen(
                 }
                 Spacer(Modifier.width(16.dp))
                 Column(Modifier.weight(1f)) {
-                    Text("Latest odometer reading", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp)
+                    Text("Latest odometer reading", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 15.sp)
                     Text(
                         "${"%,d".format(ui.odometerKm)} km",
                         color = MaterialTheme.colorScheme.primary,
@@ -165,7 +165,7 @@ private fun MileageSummary(avgKmpl: Double?) {
             }
             Spacer(Modifier.width(16.dp))
             Column {
-                Text("Avg. mileage of last 5 fuel-ups", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp)
+                Text("Avg. mileage of last 5 fuel-ups", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 15.sp)
                 Text(
                     avgKmpl?.let { "%.2f km/l".format(it) } ?: "Not enough fuel data",
                     color = MaterialTheme.colorScheme.primary,
@@ -183,7 +183,7 @@ private fun MileageSummary(avgKmpl: Double?) {
 private fun GarageSectionHeader(title: String, subtitle: String) {
     Column(Modifier.padding(top = 22.dp, bottom = 10.dp, start = 2.dp, end = 2.dp)) {
         Text(title, color = MaterialTheme.colorScheme.onBackground, fontSize = 18.sp, fontWeight = FontWeight.SemiBold, fontFamily = GeistFamily)
-        Text(subtitle, color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.5.sp, modifier = Modifier.padding(top = 2.dp))
+        Text(subtitle, color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 14.5.sp, modifier = Modifier.padding(top = 2.dp))
     }
 }
 
@@ -195,7 +195,7 @@ private fun MaintenanceTab(ui: GarageUi, onSelect: (MaintRow) -> Unit, onLog: ()
 
     OpenDashCard(modifier = Modifier.fillMaxWidth(), padding = 6.dp) {
         if (ui.maint.isEmpty()) {
-            Text("No intervals yet — add one below.", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp, modifier = Modifier.padding(14.dp))
+            Text("No intervals yet — add one below.", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 15.sp, modifier = Modifier.padding(14.dp))
         }
         ui.maint.forEachIndexed { i, row ->
             if (i > 0) OpenDashDivider(Modifier.padding(horizontal = 4.dp))
@@ -209,16 +209,16 @@ private fun MaintenanceTab(ui: GarageUi, onSelect: (MaintRow) -> Unit, onLog: ()
                 }
                 Spacer(Modifier.width(13.dp))
                 Column(Modifier.weight(1f)) {
-                    Text(row.item.name, color = MaterialTheme.colorScheme.onSurface, fontSize = 14.5.sp, fontWeight = FontWeight.SemiBold, fontFamily = GeistFamily)
-                    Text("Last · ${"%,d".format(row.item.lastDoneOdoKm)} km", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp, modifier = Modifier.padding(top = 2.dp))
+                    Text(row.item.name, color = MaterialTheme.colorScheme.onSurface, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, fontFamily = GeistFamily)
+                    Text("Last · ${"%,d".format(row.item.lastDoneOdoKm)} km", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 14.sp, modifier = Modifier.padding(top = 2.dp))
                 }
                 Column(horizontalAlignment = Alignment.End) {
-                    Text(dueText(row), color = color, fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold, fontFamily = GeistMonoFamily)
+                    Text(dueText(row), color = color, fontSize = 14.5.sp, fontWeight = FontWeight.SemiBold, fontFamily = GeistMonoFamily)
                     row.remainingDays?.let { days ->
                         Text(
                             "or ${days.coerceAtLeast(0)} days",
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            fontSize = 11.sp,
+                            fontSize = 13.sp,
                             modifier = Modifier.padding(top = 2.dp),
                         )
                     }
@@ -270,7 +270,7 @@ private fun SparePartDetailsSheet(
                 Text(
                     status,
                     color = statusColor,
-                    fontSize = 12.5.sp,
+                    fontSize = 14.5.sp,
                     fontWeight = FontWeight.SemiBold,
                     modifier = Modifier.clip(RoundedCornerShape(10.dp))
                         .background(statusColor.copy(alpha = 0.14f))
@@ -304,7 +304,7 @@ private fun SparePartDetailsSheet(
                 row.officialSchedule?.guidance
                     ?: "Adjust the service interval for your riding style, terrain, and usage.",
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                fontSize = 12.5.sp,
+                fontSize = 14.5.sp,
                 modifier = Modifier.fillMaxWidth().padding(top = 12.dp)
                     .clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh).padding(12.dp),
             )
@@ -312,7 +312,7 @@ private fun SparePartDetailsSheet(
                 Text(
                     "Official source: ${official.manualPages}. Schedule is whichever comes earlier; shorten it for severe or dusty conditions.",
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    fontSize = 11.5.sp,
+                    fontSize = 13.5.sp,
                     modifier = Modifier.padding(top = 10.dp),
                 )
             }
@@ -322,8 +322,8 @@ private fun SparePartDetailsSheet(
             Row(modifier = Modifier.padding(top = 14.dp, start = 4.dp), verticalAlignment = Alignment.Top) {
                 Box(Modifier.padding(top = 6.dp).size(10.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primary))
                 Column(Modifier.padding(start = 14.dp)) {
-                    Text(dfHistory.format(Date(row.item.lastDoneDateMs)), color = MaterialTheme.colorScheme.onSurface, fontSize = 13.sp)
-                    Text("${"%,d".format(row.item.lastDoneOdoKm)} km", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp, modifier = Modifier.padding(top = 3.dp))
+                    Text(dfHistory.format(Date(row.item.lastDoneDateMs)), color = MaterialTheme.colorScheme.onSurface, fontSize = 15.sp)
+                    Text("${"%,d".format(row.item.lastDoneOdoKm)} km", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 15.sp, modifier = Modifier.padding(top = 3.dp))
                 }
             }
 
@@ -342,7 +342,7 @@ private fun SparePartDetailsSheet(
 @Composable
 private fun PartMetric(label: String, value: String, modifier: Modifier = Modifier) {
     Column(modifier) {
-        Text(label, color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp)
+        Text(label, color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 14.sp)
         Text(value, color = MaterialTheme.colorScheme.onSurface, fontSize = 17.sp, modifier = Modifier.padding(top = 4.dp))
     }
 }
@@ -393,14 +393,14 @@ private fun LogServiceDialog(rows: List<MaintRow>, odo: Int, onMark: (Maintenanc
         title = { Text("Mark a service done", color = MaterialTheme.colorScheme.onSurface) },
         text = {
             Column {
-                Text("Marks the item done at ${"%,d".format(odo)} km.", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp, modifier = Modifier.padding(bottom = 8.dp))
+                Text("Marks the item done at ${"%,d".format(odo)} km.", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 14.sp, modifier = Modifier.padding(bottom = 8.dp))
                 rows.forEach { row ->
                     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(vertical = 5.dp)) {
                         Icon(iconFor(row.item.iconKey), null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(10.dp))
-                        Text(row.item.name, color = MaterialTheme.colorScheme.onSurface, fontSize = 13.5.sp, modifier = Modifier.weight(1f))
-                        TextButton(onClick = { onMark(row.item) }) { Text("Done", color = MaterialTheme.colorScheme.primary, fontSize = 13.sp) }
-                        Icon(OpenDashIcons.Cross, "delete", tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(16.dp).clickable { onDelete(row.item) })
+                        Text(row.item.name, color = MaterialTheme.colorScheme.onSurface, fontSize = 15.sp, modifier = Modifier.weight(1f))
+                        TextButton(onClick = { onMark(row.item) }) { Text("Done", color = MaterialTheme.colorScheme.primary, fontSize = 15.sp) }
+                        Icon(OpenDashIcons.X, "Delete", tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(48.dp).clip(androidx.compose.foundation.shape.CircleShape).clickable { onDelete(row.item) }.padding(13.dp))
                     }
                 }
             }

@@ -13,10 +13,10 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -71,20 +71,17 @@ fun MapAndVoiceSettings(dashViewModel: DashViewModel) {
     val label = MaterialTheme.colorScheme.onSurfaceVariant
 
     Column(Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 8.dp)) {
-        Text("Dash map", fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
+        Text("Dash map", fontWeight = FontWeight.Bold, fontSize = 18.sp, modifier = Modifier.padding(bottom = 4.dp))
         Spacer(Modifier.height(6.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            FilterChip(
-                selected = engine == MapEngine.GOOGLE,
-                onClick = { engine = MapEngine.GOOGLE; dashViewModel.setMapEngine(MapEngine.GOOGLE) },
-                label = { Text("Google Maps") },
-            )
-            FilterChip(
-                selected = engine == MapEngine.OFFLINE,
-                onClick = { engine = MapEngine.OFFLINE; dashViewModel.setMapEngine(MapEngine.OFFLINE) },
-                label = { Text("Offline map") },
-            )
-        }
+        com.example.opendash.ui.components.OpenDashSegmented(
+            options = listOf("Google Maps", "Offline map"),
+            selected = if (engine == MapEngine.GOOGLE) "Google Maps" else "Offline map",
+            onSelect = {
+                val e = if (it == "Google Maps") MapEngine.GOOGLE else MapEngine.OFFLINE
+                engine = e; dashViewModel.setMapEngine(e)
+            },
+            modifier = Modifier.fillMaxWidth(),
+        )
         Text(
             if (engine == MapEngine.GOOGLE)
                 "Google's map, traffic and rerouting. Needs mobile data and your API key. " +
@@ -92,7 +89,7 @@ fun MapAndVoiceSettings(dashViewModel: DashViewModel) {
             else
                 "OpenStreetMap tiles and a route saved when you plan the trip. Keeps working " +
                     "without signal, but cannot reroute until signal returns.",
-            color = label, fontSize = 12.sp, modifier = Modifier.padding(top = 4.dp),
+            color = label, fontSize = 14.sp, modifier = Modifier.padding(top = 4.dp),
         )
 
         Spacer(Modifier.height(12.dp))
@@ -106,12 +103,13 @@ fun MapAndVoiceSettings(dashViewModel: DashViewModel) {
             modifier = Modifier.fillMaxWidth(),
         )
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Button(onClick = {
+            Button(modifier = Modifier.heightIn(min = 52.dp), onClick = {
                 config.apiKey = key
                 keySaved = config.hasKey
                 terms = keySaved && google.termsAccepted
             }) { Text("Save key") }
             OutlinedButton(
+                modifier = Modifier.heightIn(min = 52.dp),
                 enabled = keySaved,
                 onClick = {
                     ctx.findActivity()?.let { activity -> google.showTerms(activity) { terms = it } }
@@ -125,19 +123,19 @@ fun MapAndVoiceSettings(dashViewModel: DashViewModel) {
                 !terms -> "Step 2: accept Google's navigation terms once."
                 else -> "Google Maps is ready."
             },
-            color = label, fontSize = 12.sp,
+            color = label, fontSize = 14.sp,
         )
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("Night colours on the dash map", Modifier.weight(1f), fontSize = 14.sp)
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.heightIn(min = 56.dp)) {
+            Text("Night colours on the dash map", Modifier.weight(1f), fontSize = 16.sp)
             Switch(checked = night, onCheckedChange = {
                 night = it; config.nightMap = it; google.applyNightMode()
             })
         }
-        dashUi.engineNote?.let { Text(it, color = MaterialTheme.colorScheme.error, fontSize = 12.sp) }
+        dashUi.engineNote?.let { Text(it, color = MaterialTheme.colorScheme.error, fontSize = 14.sp) }
 
         // ── Voice commands ──────────────────────────────────────────────────
-        Spacer(Modifier.height(18.dp))
-        Text("Voice commands", fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
+        Spacer(Modifier.height(26.dp))
+        Text("Voice commands", fontWeight = FontWeight.Bold, fontSize = 18.sp, modifier = Modifier.padding(bottom = 4.dp))
         var micGranted by remember {
             mutableStateOf(
                 ContextCompat.checkSelfPermission(ctx, Manifest.permission.RECORD_AUDIO) ==
@@ -152,32 +150,32 @@ fun MapAndVoiceSettings(dashViewModel: DashViewModel) {
                 "dash menu), then speak through your " +
                 "earbuds. Try: \"navigate to home\", \"next song\", \"pause\", \"volume up\", " +
                 "\"zoom out\", \"how far\", \"mute directions\", \"stop navigation\".",
-            color = label, fontSize = 12.sp, modifier = Modifier.padding(vertical = 4.dp),
+            color = label, fontSize = 14.sp, modifier = Modifier.padding(vertical = 4.dp),
         )
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             if (!micGranted) {
-                Button(onClick = { micLauncher.launch(Manifest.permission.RECORD_AUDIO) }) {
+                Button(modifier = Modifier.heightIn(min = 52.dp), onClick = { micLauncher.launch(Manifest.permission.RECORD_AUDIO) }) {
                     Text("Allow microphone")
                 }
             } else {
-                Button(onClick = { dashViewModel.startVoiceCommand() }, enabled = !dashUi.voiceListening) {
+                Button(modifier = Modifier.heightIn(min = 52.dp), onClick = { dashViewModel.startVoiceCommand() }, enabled = !dashUi.voiceListening) {
                     Text(if (dashUi.voiceListening) "Listening…" else "Try a command")
                 }
             }
             dashUi.voiceHeard?.takeIf { it.isNotBlank() }?.let {
-                Text("Heard: $it", color = label, fontSize = 12.sp)
+                Text("Heard: $it", color = label, fontSize = 14.sp)
             }
         }
 
         // ── Joystick, calls and dash extras ─────────────────────────────────
-        Spacer(Modifier.height(18.dp))
-        Text("Joystick and calls", fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
+        Spacer(Modifier.height(26.dp))
+        Text("Joystick and calls", fontWeight = FontWeight.Bold, fontSize = 18.sp, modifier = Modifier.padding(bottom = 4.dp))
         Text(
             "Pressing the joystick in plays or pauses music. UP starts a voice command. " +
                 "LEFT and RIGHT skip tracks. DOWN opens a menu on " +
                 "the dash with your recent calls: UP and DOWN move, RIGHT chooses, LEFT goes " +
                 "back. When the phone rings, UP answers and DOWN rejects; DOWN also ends a call.",
-            color = label, fontSize = 12.sp, modifier = Modifier.padding(vertical = 4.dp),
+            color = label, fontSize = 14.sp, modifier = Modifier.padding(vertical = 4.dp),
         )
         val phonePerms = arrayOf(
             Manifest.permission.READ_CALL_LOG, Manifest.permission.CALL_PHONE,
@@ -191,50 +189,50 @@ fun MapAndVoiceSettings(dashViewModel: DashViewModel) {
             ActivityResultContracts.RequestMultiplePermissions(),
         ) { phoneOk = phoneGranted() }
         if (phoneOk) {
-            Text("Calls and call history are allowed.", color = label, fontSize = 12.sp)
+            Text("Calls and call history are allowed.", color = label, fontSize = 14.sp)
         } else {
-            Button(onClick = { phoneLauncher.launch(phonePerms) }) { Text("Allow calls and call history") }
+            Button(modifier = Modifier.heightIn(min = 52.dp), onClick = { phoneLauncher.launch(phonePerms) }) { Text("Allow calls and call history") }
             Text(
                 "If nothing happens when you tap this, open the phone's Settings, Apps, " +
                     "Aditya Dash, Permissions and allow Phone and Call logs there.",
-                color = label, fontSize = 11.sp, modifier = Modifier.padding(top = 2.dp),
+                color = label, fontSize = 13.sp, modifier = Modifier.padding(top = 2.dp),
             )
         }
 
-        Spacer(Modifier.height(18.dp))
-        Text("Shown on the dash", fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
+        Spacer(Modifier.height(26.dp))
+        Text("Shown on the dash", fontWeight = FontWeight.Bold, fontSize = 18.sp, modifier = Modifier.padding(bottom = 4.dp))
         val extras = remember { com.example.opendash.dash.DashExtras.get(ctx) }
         var showMessages by remember { mutableStateOf(extras.showMessages) }
         var showMessageText by remember { mutableStateOf(extras.showMessageText) }
         var showWeather by remember { mutableStateOf(extras.showWeather) }
         var showSpeed by remember { mutableStateOf(extras.showSpeedWarning) }
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("New messages (needs notification access)", Modifier.weight(1f), fontSize = 14.sp)
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.heightIn(min = 56.dp)) {
+            Text("New messages (needs notification access)", Modifier.weight(1f), fontSize = 16.sp)
             Switch(checked = showMessages, onCheckedChange = { showMessages = it; extras.showMessages = it })
         }
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("Show the message text, not only the sender", Modifier.weight(1f), fontSize = 14.sp)
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.heightIn(min = 56.dp)) {
+            Text("Show the message text, not only the sender", Modifier.weight(1f), fontSize = 16.sp)
             Switch(
                 checked = showMessageText, enabled = showMessages,
                 onCheckedChange = { showMessageText = it; extras.showMessageText = it },
             )
         }
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("Weather where you are", Modifier.weight(1f), fontSize = 14.sp)
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.heightIn(min = 56.dp)) {
+            Text("Weather where you are", Modifier.weight(1f), fontSize = 16.sp)
             Switch(checked = showWeather, onCheckedChange = { showWeather = it; extras.showWeather = it })
         }
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("Speed limit sign when you are over it (Google Maps only)", Modifier.weight(1f), fontSize = 14.sp)
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.heightIn(min = 56.dp)) {
+            Text("Speed limit sign when you are over it (Google Maps only)", Modifier.weight(1f), fontSize = 16.sp)
             Switch(checked = showSpeed, onCheckedChange = { showSpeed = it; extras.showSpeedWarning = it })
         }
 
         // ── Saved places ────────────────────────────────────────────────────
-        Spacer(Modifier.height(18.dp))
-        Text("Saved places", fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
+        Spacer(Modifier.height(26.dp))
+        Text("Saved places", fontWeight = FontWeight.Bold, fontSize = 18.sp, modifier = Modifier.padding(bottom = 4.dp))
         Text(
             "Names you can say after \"navigate to\". Coordinates are latitude,longitude, " +
                 "for example 18.5204,73.8567. Saved places work without signal.",
-            color = label, fontSize = 12.sp, modifier = Modifier.padding(vertical = 4.dp),
+            color = label, fontSize = 14.sp, modifier = Modifier.padding(vertical = 4.dp),
         )
         var places by remember { mutableStateOf(PlaceResolver.saved(ctx)) }
         var placeName by remember { mutableStateOf("") }
@@ -242,8 +240,8 @@ fun MapAndVoiceSettings(dashViewModel: DashViewModel) {
         var placeError by remember { mutableStateOf(false) }
         places.toSortedMap().forEach { (name, place) ->
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("$name  ·  %.4f, %.4f".format(place.lat, place.lng), Modifier.weight(1f), fontSize = 13.sp)
-                TextButton(onClick = { PlaceResolver.remove(ctx, name); places = PlaceResolver.saved(ctx) }) {
+                Text("$name  ·  %.4f, %.4f".format(place.lat, place.lng), Modifier.weight(1f), fontSize = 15.sp)
+                TextButton(modifier = Modifier.heightIn(min = 52.dp), onClick = { PlaceResolver.remove(ctx, name); places = PlaceResolver.saved(ctx) }) {
                     Text("Remove")
                 }
             }
@@ -265,12 +263,12 @@ fun MapAndVoiceSettings(dashViewModel: DashViewModel) {
                     places = PlaceResolver.saved(ctx); placeName = ""; placeLatLng = ""
                 } else placeError = true
             },
-            modifier = Modifier.padding(top = 4.dp),
+            modifier = Modifier.padding(top = 4.dp).heightIn(min = 52.dp),
         ) { Text("Add place") }
 
         Text(
             "Offline map data © OpenStreetMap contributors.",
-            color = label, fontSize = 11.sp, modifier = Modifier.padding(top = 14.dp),
+            color = label, fontSize = 13.sp, modifier = Modifier.padding(top = 14.dp),
         )
     }
 }

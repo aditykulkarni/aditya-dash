@@ -94,7 +94,7 @@ fun ExpensesScreen(vm: GarageViewModel = viewModel()) {
             OpenDashCard(modifier = Modifier.fillMaxWidth(), padding = 16.dp) {
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
                     Column {
-                        Text("Total", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp)
+                        Text("Total", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 14.sp)
                         Text("₹${"%,.0f".format(total)}", color = MaterialTheme.colorScheme.primary, fontSize = 30.sp, fontWeight = FontWeight.SemiBold, fontFamily = GeistMonoFamily)
                     }
                     ExpensePeriodSelector(
@@ -133,7 +133,7 @@ fun ExpensesScreen(vm: GarageViewModel = viewModel()) {
 
             OpenDashCard(modifier = Modifier.fillMaxWidth(), padding = 6.dp) {
                 if (shown.isEmpty()) {
-                    Text("No expenses for this category and period.", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp, modifier = Modifier.padding(14.dp))
+                    Text("No expenses for this category and period.", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 15.sp, modifier = Modifier.padding(14.dp))
                 }
                 shown.forEachIndexed { i, expense ->
                     if (i > 0) OpenDashDivider(Modifier.padding(horizontal = 4.dp))
@@ -188,7 +188,7 @@ private fun ExpenseFilterChip(label: String, selected: Boolean, color: Color, on
     ) {
         Box(Modifier.size(12.dp).clip(CircleShape).background(if (label == "All Expenses") MaterialTheme.colorScheme.onSurface else color))
         Spacer(Modifier.width(8.dp))
-        Text(label, color = if (selected) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 14.sp, fontFamily = GeistFamily)
+        Text(label, color = if (selected) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 16.sp, fontFamily = GeistFamily)
     }
 }
 
@@ -200,11 +200,11 @@ private fun ExpenseListRow(expense: Expense) {
     ) {
         Column(Modifier.weight(1f)) {
             Text(expense.category, color = MaterialTheme.colorScheme.onSurface, fontSize = 16.sp, fontFamily = GeistFamily)
-            Text(expense.note.ifBlank { dfExpense.format(Date(expense.dateMs)) }, color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.5.sp, modifier = Modifier.padding(top = 3.dp), maxLines = 1)
+            Text(expense.note.ifBlank { dfExpense.format(Date(expense.dateMs)) }, color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 14.5.sp, modifier = Modifier.padding(top = 3.dp), maxLines = 1)
         }
         Column(horizontalAlignment = Alignment.End) {
             Text("₹${"%,.0f".format(expense.amount)}", color = MaterialTheme.colorScheme.onSurface, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, fontFamily = GeistMonoFamily)
-            Text(dfExpense.format(Date(expense.dateMs)), color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.5.sp, modifier = Modifier.padding(top = 3.dp))
+            Text(dfExpense.format(Date(expense.dateMs)), color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.5.sp, modifier = Modifier.padding(top = 3.dp))
         }
     }
 }
@@ -306,7 +306,7 @@ private fun AddExpenseScreenDialog(
                             .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(16.dp))
                             .padding(horizontal = 14.dp, vertical = 12.dp),
                     ) {
-                        Text("Motorcycle", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp)
+                        Text("Motorcycle", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 14.sp)
                         Text(vehicle, color = MaterialTheme.colorScheme.onSurface, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 3.dp))
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
@@ -320,7 +320,7 @@ private fun AddExpenseScreenDialog(
                         else -> "Shop / establishment name (optional)"
                     }
                     if (category == "Repairs") {
-                        Text("Did you replace any parts?", color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp, modifier = Modifier.padding(top = 12.dp))
+                        Text("Did you replace any parts?", color = MaterialTheme.colorScheme.onSurface, fontSize = 16.sp, modifier = Modifier.padding(top = 12.dp))
                         Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
                             OpenDashBtn("Yes", onClick = { partsReplaced = true }, icon = OpenDashIcons.Check, variant = if (partsReplaced) BtnVariant.Primary else BtnVariant.Secondary, size = BtnSize.Sm, modifier = Modifier.weight(1f))
                             OpenDashBtn("No", onClick = { partsReplaced = false }, icon = OpenDashIcons.Check, variant = if (!partsReplaced) BtnVariant.Primary else BtnVariant.Secondary, size = BtnSize.Sm, modifier = Modifier.weight(1f))
@@ -342,7 +342,7 @@ private fun AddExpenseScreenDialog(
                     modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                     minLines = 2,
                 )
-                Text("${description.length}/500", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp, modifier = Modifier.align(Alignment.End).padding(top = 2.dp))
+                Text("${description.length}/500", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp, modifier = Modifier.align(Alignment.End).padding(top = 2.dp))
                 OpenDashBtn(
                     "Attach bill",
                     onClick = { },
@@ -483,7 +483,7 @@ private fun ExpensePeriodSelector(
         ) {
             Icon(OpenDashIcons.Cal, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(17.dp))
             Spacer(Modifier.width(6.dp))
-            Text(selected.label, color = MaterialTheme.colorScheme.onSurface, fontSize = 12.sp, maxLines = 1)
+            Text(selected.label, color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp, maxLines = 1)
         }
         DropdownMenu(
             expanded = expanded,

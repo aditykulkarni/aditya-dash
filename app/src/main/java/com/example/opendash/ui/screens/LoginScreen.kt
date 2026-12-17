@@ -126,7 +126,7 @@ fun LoginScreen(
                 Text(
                     "Your Himalayan's co-pilot.\nRoutes to the dash, eyes on the road.",
                     color = TextMid,
-                    fontSize = 14.sp,
+                    fontSize = 16.sp,
                     lineHeight = 21.sp,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.widthIn(max = 250.dp),
@@ -140,7 +140,7 @@ fun LoginScreen(
                     Text(
                         displayError,
                         color = Alert,
-                        fontSize = 13.sp,
+                        fontSize = 15.sp,
                         modifier = Modifier.padding(bottom = 12.dp),
                     )
                 }
@@ -208,7 +208,7 @@ fun LoginScreen(
                     Text(
                         if (authState.syncAvailable) "Sign in to sync across devices · data stays local otherwise"
                         else "Local only · add a Firebase project to sync across devices",
-                        color = TextLo, fontSize = 12.5.sp, textAlign = TextAlign.Center,
+                        color = TextLo, fontSize = 14.5.sp, textAlign = TextAlign.Center,
                     )
                 }
             }

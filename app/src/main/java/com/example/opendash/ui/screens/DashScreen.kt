@@ -154,20 +154,20 @@ fun DashScreen(vm: DashViewModel = viewModel()) {
                             Text(
                                 "Pair with this dash?",
                                 color = TextHi,
-                                fontSize = 14.sp,
+                                fontSize = 16.sp,
                                 fontWeight = FontWeight.SemiBold,
                             )
                             Text(
                                 pendingSsid,
                                 color = Gold,
-                                fontSize = 12.sp,
+                                fontSize = 14.sp,
                                 fontFamily = GeistMonoFamily,
                                 modifier = Modifier.padding(top = 3.dp),
                             )
                             Text(
                                 "OpenDash will remember this exact SSID for future reconnects.",
                                 color = TextMid,
-                                fontSize = 11.5.sp,
+                                fontSize = 13.5.sp,
                                 modifier = Modifier.padding(top = 4.dp),
                             )
                         }
@@ -204,7 +204,7 @@ fun DashScreen(vm: DashViewModel = viewModel()) {
                                 ConnStage.ERROR   -> "Connection failed"
                                 ConnStage.STREAMING -> "Streaming"
                             },
-                            color = TextHi, fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
+                            color = TextHi, fontSize = 16.sp, fontWeight = FontWeight.SemiBold,
                         )
                         Text(
                             when (ui.stage) {
@@ -215,7 +215,7 @@ fun DashScreen(vm: DashViewModel = viewModel()) {
                                 ConnStage.STREAMING -> ""
                             },
                             color = if (ui.stage == ConnStage.ERROR) Warn else TextMid,
-                            fontSize = 12.sp,
+                            fontSize = 14.sp,
                             modifier = Modifier.padding(top = 3.dp),
                         )
                     }
@@ -243,13 +243,13 @@ fun DashScreen(vm: DashViewModel = viewModel()) {
                     Spacer(Modifier.height(8.dp))
                     Text(
                         "Frames encoded: ${ui.frameCount}",
-                        color = TextLo, fontSize = 11.sp, fontFamily = GeistMonoFamily,
+                        color = TextLo, fontSize = 13.sp, fontFamily = GeistMonoFamily,
                     )
                 }
                 ui.lastButton?.let { btn ->
                     Text(
                         "Joystick: $btn",
-                        color = Gold, fontSize = 11.sp, fontFamily = GeistMonoFamily,
+                        color = Gold, fontSize = 13.sp, fontFamily = GeistMonoFamily,
                         modifier = Modifier.padding(top = 4.dp),
                     )
                 }
@@ -306,7 +306,7 @@ fun DashScreen(vm: DashViewModel = viewModel()) {
                 Spacer(Modifier.width(11.dp))
                 Text(
                     if (ui.offRoute) "Off route — rerouting…" else mv,
-                    color = TextHi, fontSize = 13.5.sp, fontWeight = FontWeight.SemiBold,
+                    color = TextHi, fontSize = 15.sp, fontWeight = FontWeight.SemiBold,
                 )
             }
             Spacer(Modifier.height(10.dp))
@@ -335,7 +335,7 @@ fun DashScreen(vm: DashViewModel = viewModel()) {
                         Text(v, color = TextHi, fontSize = 18.sp, fontWeight = FontWeight.SemiBold, fontFamily = GeistMonoFamily)
                         if (u.isNotEmpty()) {
                             Spacer(Modifier.width(3.dp))
-                            Text(u, color = TextLo, fontSize = 10.5.sp, fontFamily = GeistMonoFamily, modifier = Modifier.padding(bottom = 2.dp))
+                            Text(u, color = TextLo, fontSize = 13.sp, fontFamily = GeistMonoFamily, modifier = Modifier.padding(bottom = 2.dp))
                         }
                     }
                     Eyebrow(k, Modifier.padding(top = 3.dp))
@@ -360,8 +360,8 @@ fun DashScreen(vm: DashViewModel = viewModel()) {
                 Icon(OpenDashIcons.Cross, null, tint = if (adjustMode) Gold else TextMid, modifier = Modifier.size(20.dp))
                 Spacer(Modifier.width(11.dp))
                 Column {
-                    Text("Map adjust mode", color = TextHi, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, fontFamily = GeistFamily)
-                    Text("Mirrors the bike joystick", color = TextLo, fontSize = 11.5.sp, modifier = Modifier.padding(top = 1.dp))
+                    Text("Map adjust mode", color = TextHi, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, fontFamily = GeistFamily)
+                    Text("Mirrors the bike joystick", color = TextLo, fontSize = 13.5.sp, modifier = Modifier.padding(top = 1.dp))
                 }
             }
             OpenDashToggle(on = adjustMode, onChange = { adjustMode = it })
@@ -384,8 +384,8 @@ fun DashScreen(vm: DashViewModel = viewModel()) {
                 Icon(OpenDashIcons.Navi, null, tint = if (ui.headingUp) Gold else TextMid, modifier = Modifier.size(20.dp))
                 Spacer(Modifier.width(11.dp))
                 Column {
-                    Text("Heading-up map", color = TextHi, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, fontFamily = GeistFamily)
-                    Text(if (ui.headingUp) "Rotates to travel direction" else "North-up", color = TextLo, fontSize = 11.5.sp, modifier = Modifier.padding(top = 1.dp))
+                    Text("Heading-up map", color = TextHi, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, fontFamily = GeistFamily)
+                    Text(if (ui.headingUp) "Rotates to travel direction" else "North-up", color = TextLo, fontSize = 13.5.sp, modifier = Modifier.padding(top = 1.dp))
                 }
             }
             OpenDashToggle(on = ui.headingUp, onChange = { vm.toggleHeadingUp() })
@@ -421,7 +421,7 @@ fun DashScreen(vm: DashViewModel = viewModel()) {
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 OpenDashIconBtn(OpenDashIcons.Plus,  onClick = { vm.zoomIn() },  size = 52.dp)
-                Text("z${ui.mapZoom}", color = Gold, fontSize = 12.sp, fontFamily = GeistMonoFamily, fontWeight = FontWeight.SemiBold)
+                Text("z${ui.mapZoom}", color = Gold, fontSize = 14.sp, fontFamily = GeistMonoFamily, fontWeight = FontWeight.SemiBold)
                 OpenDashIconBtn(OpenDashIcons.Minus, onClick = { vm.zoomOut() }, size = 52.dp)
                 OpenDashIconBtn(OpenDashIcons.Recenter, onClick = { vm.recenter(); pan = Offset.Zero }, size = 52.dp, active = true)
             }
@@ -467,7 +467,7 @@ private fun DashEventLogPanel() {
     Text(
         "From dash: ${stats.packets} packets, ${stats.buttons} buttons, ${stats.other} other" +
             if (open) "  (hide)" else "  (show log)",
-        color = TextMid, fontSize = 11.sp, fontFamily = GeistMonoFamily,
+        color = TextMid, fontSize = 13.sp, fontFamily = GeistMonoFamily,
         modifier = Modifier.clickable { open = !open },
     )
     if (!open) return
@@ -493,11 +493,11 @@ private fun DashEventLogPanel() {
         )
     }
     if (lines.isEmpty()) {
-        Text("Nothing yet besides routine frame acknowledgements.", color = TextLo, fontSize = 11.sp,
+        Text("Nothing yet besides routine frame acknowledgements.", color = TextLo, fontSize = 13.sp,
             modifier = Modifier.padding(top = 4.dp))
     }
     lines.take(25).forEach {
-        Text(it, color = TextLo, fontSize = 10.5.sp, fontFamily = GeistMonoFamily, maxLines = 2,
+        Text(it, color = TextLo, fontSize = 13.sp, fontFamily = GeistMonoFamily, maxLines = 2,
             modifier = Modifier.padding(top = 2.dp))
     }
 }
