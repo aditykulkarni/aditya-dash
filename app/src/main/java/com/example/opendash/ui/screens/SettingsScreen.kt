@@ -245,7 +245,7 @@ fun SettingsScreen(
                 SettingsDivider(Modifier.padding(horizontal = 6.dp))
                 MoreRow(OpenDashIcons.Flag, "License", "Open source notices", onClick = { page = MorePage.LICENSE })
                 SettingsDivider(Modifier.padding(horizontal = 6.dp))
-                MoreRow(OpenDashIcons.Cal, "Changelog", "1.3 stable: expressive UI, themes, vehicles, garage", last = true, onClick = { page = MorePage.CHANGELOG })
+                MoreRow(OpenDashIcons.Cal, "Changelog", "1.5: Sunlight Black look, bigger buttons and text", last = true, onClick = { page = MorePage.CHANGELOG })
             }
             return@Column
         }

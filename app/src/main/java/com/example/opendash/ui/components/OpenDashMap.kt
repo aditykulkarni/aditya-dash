@@ -5,6 +5,7 @@ import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Path
 import androidx.compose.runtime.Composable
+import androidx.compose.foundation.background
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -58,6 +59,13 @@ fun OpenDashMap(
     navMode: Boolean = false,
     riderBearing: Float = 0f,
 ) {
+    // MapLibre needs its native library, which previews and screenshot tests don't have.
+    if (androidx.compose.ui.platform.LocalInspectionMode.current) {
+        androidx.compose.foundation.layout.Box(
+            modifier.background(com.example.opendash.ui.theme.MapBase),
+        )
+        return
+    }
     val context = LocalContext.current
     remember { MapLibre.getInstance(context) }
     val mapView = remember { MapView(context) }
