@@ -73,6 +73,7 @@ object Router {
                             instruction = buildInstruction(type, name),
                             location = p,
                             cumulativeMeters = nearestCumulative(p, geometry, cum),
+                            roundaboutExit = man.optInt("exit", 0),
                         )
                     )
                 }
@@ -99,6 +100,8 @@ object Router {
         ManeuverType.SHARP_RIGHT  -> "Sharp right onto $road"
         ManeuverType.UTURN        -> "Make a U-turn"
         ManeuverType.ROUNDABOUT   -> "At the roundabout, take $road"
+        ManeuverType.KEEP_LEFT    -> "Keep left onto $road"
+        ManeuverType.KEEP_RIGHT   -> "Keep right onto $road"
         ManeuverType.CONTINUE     -> "Continue on $road"
     }
 

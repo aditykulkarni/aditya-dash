@@ -915,9 +915,8 @@ class DashViewModel(app: Application) : AndroidViewModel(app) {
                 etaArrivalMs = nowMs + (smoothEtaSec * 1000).toLong()
                 lastArrivalCalcMs = nowMs
             }
-            // Feed the dash's own turn-by-turn widget with CORRECT distances (next-turn
-            // + total remaining) and real arrival time. Glyph stays CONTINUE until
-            // other codes are verified.
+            // Feed the dash's own turn-by-turn widget: the next turn's arrow, distances
+            // (next-turn + total remaining) and real arrival time.
             val (pv, pu) = toDashDistance(ns.nextTurnM)
             val (tv, tu) = toDashDistance(ns.remainingM)
             val arrival = java.util.Calendar.getInstance().apply {
@@ -926,7 +925,8 @@ class DashViewModel(app: Application) : AndroidViewModel(app) {
             val etaHHMM = "%02d%02d".format(
                 arrival.get(java.util.Calendar.HOUR_OF_DAY), arrival.get(java.util.Calendar.MINUTE)
             )
-            session.updateNavInfo(DashCommands.NAV_MANEUVER_CONTINUE, pv, pu, tv, tu, etaHHMM)
+            val glyph = ns.nextManeuver?.dashCode ?: DashCommands.NAV_MANEUVER_CONTINUE
+            session.updateNavInfo(glyph, pv, pu, tv, tu, etaHHMM)
             // Spoken/chime turn guidance (no-op when voice mode is OFF).
             voice.maybeAnnounce(ns.nextManeuver, ns.nextTurnM, ns.remainingM)
         } else if (googleActive && gNav != null) {
@@ -946,9 +946,11 @@ class DashViewModel(app: Application) : AndroidViewModel(app) {
                 val etaHHMM = "%02d%02d".format(
                     arrival.get(java.util.Calendar.HOUR_OF_DAY), arrival.get(java.util.Calendar.MINUTE)
                 )
-                // Only the CONTINUE glyph is verified on firmware 11.63; the distances
-                // and ETA are Google's. The turn itself is drawn in our frame banner.
-                session.updateNavInfo(DashCommands.NAV_MANEUVER_CONTINUE, pv, pu, tv, tu, etaHHMM)
+                // Google's next turn as the dash's own arrow, plus Google's distances and ETA.
+                val glyph = gNav.currentStep?.let {
+                    com.example.opendash.google.GoogleManeuvers.dashCode(it.maneuver, it.roundaboutTurnNumber)
+                } ?: DashCommands.NAV_MANEUVER_CONTINUE
+                session.updateNavInfo(glyph, pv, pu, tv, tu, etaHHMM)
             }
         } else if (loc != null && dLat != null && dLng != null) {
             remainingM = GeoPoint.distMeters(
