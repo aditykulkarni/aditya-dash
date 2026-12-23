@@ -60,8 +60,8 @@ data class OpenDashThemeVariant(
 val OpenDashThemeVariants = listOf(
     OpenDashThemeVariant(
         name = "Sunlight Black",
-        theme = "Pure black, bright text, amber accent (best in sun)",
-        colors = listOf(0xFF000000, 0xFF1C1C1C, 0xFFC98A2A, 0xFFFFB547, 0xFFFFB547, 0xFFF5F2EC).map(::Color),
+        theme = "Graphite and white, amber only when the dash is live",
+        colors = listOf(0xFF141415, 0xFF232325, 0xFFC07F22, 0xFFF0A23A, 0xFFF0A23A, 0xFFEDEDED).map(::Color),
     ),
     OpenDashThemeVariant(
         name = "Dynamic Wallpaper",
@@ -176,6 +176,41 @@ private fun autoDayNightColorScheme(dark: Boolean): ColorScheme = if (dark) {
     )
 }
 
+// Quiet chrome: buttons, toggles and selections are off-white on graphite. Amber
+// (tertiary / Gold) is kept for the live lamp and the route.
+private fun sunlightColorScheme(): ColorScheme = darkColorScheme(
+    primary = TextHi,
+    onPrimary = Bg1,
+    primaryContainer = Surf2,
+    onPrimaryContainer = TextHi,
+    secondary = TextMid,
+    onSecondary = Bg1,
+    tertiary = Gold,
+    onTertiary = Bg1,
+    tertiaryContainer = Surf2,
+    onTertiaryContainer = Gold,
+    background = Bg1,
+    onBackground = TextHi,
+    surface = Bg1,
+    onSurface = TextHi,
+    surfaceDim = Bg0,
+    surfaceBright = Surf3,
+    surfaceContainerLowest = Bg0,
+    surfaceContainerLow = Bg1,
+    surfaceContainer = Surf1,
+    surfaceContainerHigh = Surf2,
+    surfaceContainerHighest = Surf3,
+    surfaceVariant = Surf2,
+    onSurfaceVariant = TextMid,
+    outline = Color(0x33EDEDED),
+    outlineVariant = Line,
+    error = Alert,
+    onError = TextHi,
+    errorContainer = Surf2,
+    onErrorContainer = Alert,
+    scrim = Color.Black,
+)
+
 private fun openDashColorScheme(variant: OpenDashThemeVariant): ColorScheme = darkColorScheme(
     primary            = variant.accentStrong,
     onPrimary          = variant.background,
@@ -226,6 +261,7 @@ fun OpenDashTheme(content: @Composable () -> Unit) {
             autoDayNightColorScheme(systemDark)
         }
         "Auto Day/Night" -> autoDayNightColorScheme(systemDark)
+        "Sunlight Black" -> sunlightColorScheme()
         else -> openDashColorScheme(variant)
     }
     MaterialExpressiveTheme(

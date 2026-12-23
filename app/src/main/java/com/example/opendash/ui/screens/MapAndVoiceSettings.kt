@@ -71,8 +71,8 @@ fun MapAndVoiceSettings(dashViewModel: DashViewModel) {
     val label = MaterialTheme.colorScheme.onSurfaceVariant
 
     Column(Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 8.dp)) {
-        Text("Dash map", fontWeight = FontWeight.Bold, fontSize = 18.sp, modifier = Modifier.padding(bottom = 4.dp))
-        Spacer(Modifier.height(6.dp))
+        Text("Dash map", fontWeight = FontWeight.Medium, fontSize = 18.sp, modifier = Modifier.padding(bottom = 4.dp))
+        Spacer(Modifier.height(8.dp))
         com.example.opendash.ui.components.OpenDashSegmented(
             options = listOf("Google Maps", "Offline map"),
             selected = if (engine == MapEngine.GOOGLE) "Google Maps" else "Offline map",
@@ -121,7 +121,7 @@ fun MapAndVoiceSettings(dashViewModel: DashViewModel) {
                 !keySaved -> "Step 1: paste your key and save it. It stays on this phone only."
                 google.keyChangeNeedsRestart -> "Key changed. Close the app fully and reopen it to use the new key."
                 !terms -> "Step 2: accept Google's navigation terms once."
-                else -> "Google Maps is ready."
+                else -> "Google Maps is ready"
             },
             color = label, fontSize = 14.sp,
         )
@@ -134,8 +134,8 @@ fun MapAndVoiceSettings(dashViewModel: DashViewModel) {
         dashUi.engineNote?.let { Text(it, color = MaterialTheme.colorScheme.error, fontSize = 14.sp) }
 
         // ── Voice commands ──────────────────────────────────────────────────
-        Spacer(Modifier.height(26.dp))
-        Text("Voice commands", fontWeight = FontWeight.Bold, fontSize = 18.sp, modifier = Modifier.padding(bottom = 4.dp))
+        Spacer(Modifier.height(28.dp))
+        Text("Voice commands", fontWeight = FontWeight.Medium, fontSize = 18.sp, modifier = Modifier.padding(bottom = 4.dp))
         var micGranted by remember {
             mutableStateOf(
                 ContextCompat.checkSelfPermission(ctx, Manifest.permission.RECORD_AUDIO) ==
@@ -168,8 +168,8 @@ fun MapAndVoiceSettings(dashViewModel: DashViewModel) {
         }
 
         // ── Joystick, calls and dash extras ─────────────────────────────────
-        Spacer(Modifier.height(26.dp))
-        Text("Joystick and calls", fontWeight = FontWeight.Bold, fontSize = 18.sp, modifier = Modifier.padding(bottom = 4.dp))
+        Spacer(Modifier.height(28.dp))
+        Text("Joystick and calls", fontWeight = FontWeight.Medium, fontSize = 18.sp, modifier = Modifier.padding(bottom = 4.dp))
         Text(
             "Pressing the joystick in plays or pauses music. UP starts a voice command. " +
                 "LEFT and RIGHT skip tracks. DOWN opens a menu on " +
@@ -189,7 +189,7 @@ fun MapAndVoiceSettings(dashViewModel: DashViewModel) {
             ActivityResultContracts.RequestMultiplePermissions(),
         ) { phoneOk = phoneGranted() }
         if (phoneOk) {
-            Text("Calls and call history are allowed.", color = label, fontSize = 14.sp)
+            Text("Calls and call history are allowed", color = label, fontSize = 14.sp)
         } else {
             Button(modifier = Modifier.heightIn(min = 52.dp), onClick = { phoneLauncher.launch(phonePerms) }) { Text("Allow calls and call history") }
             Text(
@@ -199,8 +199,8 @@ fun MapAndVoiceSettings(dashViewModel: DashViewModel) {
             )
         }
 
-        Spacer(Modifier.height(26.dp))
-        Text("Shown on the dash", fontWeight = FontWeight.Bold, fontSize = 18.sp, modifier = Modifier.padding(bottom = 4.dp))
+        Spacer(Modifier.height(28.dp))
+        Text("Shown on the dash", fontWeight = FontWeight.Medium, fontSize = 18.sp, modifier = Modifier.padding(bottom = 4.dp))
         val extras = remember { com.example.opendash.dash.DashExtras.get(ctx) }
         var showMessages by remember { mutableStateOf(extras.showMessages) }
         var showMessageText by remember { mutableStateOf(extras.showMessageText) }
@@ -227,8 +227,8 @@ fun MapAndVoiceSettings(dashViewModel: DashViewModel) {
         }
 
         // ── Saved places ────────────────────────────────────────────────────
-        Spacer(Modifier.height(26.dp))
-        Text("Saved places", fontWeight = FontWeight.Bold, fontSize = 18.sp, modifier = Modifier.padding(bottom = 4.dp))
+        Spacer(Modifier.height(28.dp))
+        Text("Saved places", fontWeight = FontWeight.Medium, fontSize = 18.sp, modifier = Modifier.padding(bottom = 4.dp))
         Text(
             "Names you can say after \"navigate to\". Coordinates are latitude,longitude, " +
                 "for example 18.5204,73.8567. Saved places work without signal.",
@@ -267,8 +267,8 @@ fun MapAndVoiceSettings(dashViewModel: DashViewModel) {
         ) { Text("Add place") }
 
         Text(
-            "Offline map data © OpenStreetMap contributors.",
-            color = label, fontSize = 13.sp, modifier = Modifier.padding(top = 14.dp),
+            "Offline map data © OpenStreetMap contributors",
+            color = label, fontSize = 13.sp, modifier = Modifier.padding(top = 16.dp),
         )
     }
 }

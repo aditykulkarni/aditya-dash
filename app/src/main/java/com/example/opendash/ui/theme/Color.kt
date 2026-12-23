@@ -2,35 +2,37 @@ package com.example.opendash.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-// "Sunlight Black": pure black ground and bright, warm text so every screen stays
-// readable in direct sun and through a visor. Every text colour here passes 4.5:1
-// against Surf2, the lightest surface it sits on.
-val Bg0 = Color(0xFF000000)
-val Bg1 = Color(0xFF0D0D0D)
-val Surf1 = Color(0xFF141414)
-val Surf2 = Color(0xFF1C1C1C)
-val Surf3 = Color(0xFF262626)
+// Graphite ramp, read off the Himalayan's own cluster: grey plastic, white numerals,
+// and one amber tell-tale lamp. Surfaces stay neutral; amber is only for "the dash is
+// live", the route line and the rider marker. Text roles keep 4.5:1 or better on Surf2
+// so screens stay readable in direct sun.
+val Bg0 = Color(0xFF0F0F10)
+val Bg1 = Color(0xFF141415)
+val Surf1 = Color(0xFF19191B)
+val Surf2 = Color(0xFF232325)
+val Surf3 = Color(0xFF2C2C2F)
 
-// Accent kept under the old "Gold" names so existing screens pick it up.
-val Gold = Color(0xFFFFB547)
-val GoldBright = Color(0xFFFFD08A)
-val GoldDeep = Color(0xFFC98A2A)
-val GoldTint = Color(0x33FFB547)
-val GoldTint2 = Color(0x22FFB547)
-val GoldGlow = Color(0x55FFB547)
-val OnGold = Color(0xFF1A1200)
+// "Gold" names kept so existing call sites compile; the value is the tell-tale amber.
+val Gold = Color(0xFFF0A23A)
+val GoldBright = Color(0xFFF6BD6E)
+val GoldDeep = Color(0xFFC07F22)
+// Former tinted washes are neutral now: a raised surface and a hairline.
+val GoldTint = Surf2
+val GoldTint2 = Color(0x1AEDEDED)
+val GoldGlow = Color(0x00000000)
+val OnGold = Color(0xFF141415)
 
-val TextHi = Color(0xFFF5F2EC)
-val TextMid = Color(0xFFC4BEB3)
-val TextLo = Color(0xFFA39D93)
+val TextHi = Color(0xFFEDEDED)
+val TextMid = Color(0xFFA1A1A6)
+val TextLo = Color(0xFF8A8A90)
 
-val Line = Color(0x40F5F2EC)
-val Line2 = Color(0x2EF5F2EC)
-val Line3 = Color(0x4DF5F2EC)
+val Line = Color(0x1AEDEDED)
+val Line2 = Color(0x14EDEDED)
+val Line3 = Color(0x24EDEDED)
 val MapBase = Color(0xFF15181A)
-val Offline = Color(0xFFA39D93)
+val Offline = Color(0xFF8A8A90)
 
-val Alert = Color(0xFFFF7A6B)
-val Warn = Color(0xFFFFC857)
-val Danger = Color(0xFFFF7A6B)
-val Ok = Color(0xFF5EE0A0)
+val Alert = Color(0xFFE5484D)
+val Warn = Color(0xFFE6B450)
+val Danger = Color(0xFFE5484D)
+val Ok = Color(0xFF4CC38A)

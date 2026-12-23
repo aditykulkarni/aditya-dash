@@ -116,14 +116,14 @@ fun DashScreen(vm: DashViewModel = viewModel()) {
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(18.dp)
+            .padding(20.dp)
             .padding(bottom = 24.dp),
     ) {
         ScreenHeader(
             eyebrow = "What the rider sees",
             title = "Dash view",
             trailing = {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     if (streaming && ui.thermal != "OK") {
                         OpenDashChip(
                             ui.thermal,
@@ -131,7 +131,7 @@ fun DashScreen(vm: DashViewModel = viewModel()) {
                         )
                     }
                     when (ui.stage) {
-                        ConnStage.STREAMING -> OpenDashChip("LIVE", ChipTone.Gold, dot = true)
+                        ConnStage.STREAMING -> OpenDashChip("Live", ChipTone.Gold, dot = true)
                         ConnStage.WIFI,
                         ConnStage.AUTH      -> OpenDashChip("Connecting…", ChipTone.Neutral)
                         ConnStage.ERROR     -> OpenDashChip("Error", ChipTone.Alert)
@@ -144,7 +144,7 @@ fun DashScreen(vm: DashViewModel = viewModel()) {
         // Single connection card (hidden once streaming)
         if (!streaming) {
             ui.pendingPairingSsid?.let { pendingSsid ->
-                OpenDashCard(modifier = Modifier.fillMaxWidth().padding(bottom = 14.dp)) {
+                OpenDashCard(modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp)) {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.SpaceBetween,
@@ -155,17 +155,17 @@ fun DashScreen(vm: DashViewModel = viewModel()) {
                                 "Pair with this dash?",
                                 color = TextHi,
                                 fontSize = 16.sp,
-                                fontWeight = FontWeight.SemiBold,
+                                fontWeight = FontWeight.Medium,
                             )
                             Text(
                                 pendingSsid,
-                                color = Gold,
+                                color = TextHi,
                                 fontSize = 14.sp,
                                 fontFamily = GeistMonoFamily,
-                                modifier = Modifier.padding(top = 3.dp),
+                                modifier = Modifier.padding(top = 4.dp),
                             )
                             Text(
-                                "OpenDash will remember this exact SSID for future reconnects.",
+                                "The app remembers this dash and joins it again next time",
                                 color = TextMid,
                                 fontSize = 13.5.sp,
                                 modifier = Modifier.padding(top = 4.dp),
@@ -189,7 +189,7 @@ fun DashScreen(vm: DashViewModel = viewModel()) {
                     }
                 }
             }
-            OpenDashCard(modifier = Modifier.fillMaxWidth().padding(bottom = 14.dp)) {
+            OpenDashCard(modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp)) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -204,11 +204,11 @@ fun DashScreen(vm: DashViewModel = viewModel()) {
                                 ConnStage.ERROR   -> "Connection failed"
                                 ConnStage.STREAMING -> "Streaming"
                             },
-                            color = TextHi, fontSize = 16.sp, fontWeight = FontWeight.SemiBold,
+                            color = TextHi, fontSize = 16.sp, fontWeight = FontWeight.Medium,
                         )
                         Text(
                             when (ui.stage) {
-                                ConnStage.OFFLINE -> "WiFi + handshake + stream, one tap"
+                                ConnStage.OFFLINE -> "Joins the dash Wi-Fi and starts the map"
                                 ConnStage.WIFI    -> "Accept the system dialog if it appears"
                                 ConnStage.AUTH    -> "Handshaking with firmware 11.63…"
                                 ConnStage.ERROR   -> ui.errorMessage ?: "See Logcat tag DashSession"
@@ -216,7 +216,7 @@ fun DashScreen(vm: DashViewModel = viewModel()) {
                             },
                             color = if (ui.stage == ConnStage.ERROR) Warn else TextMid,
                             fontSize = 14.sp,
-                            modifier = Modifier.padding(top = 3.dp),
+                            modifier = Modifier.padding(top = 4.dp),
                         )
                     }
                     if (ui.stage == ConnStage.OFFLINE || ui.stage == ConnStage.ERROR) {
@@ -249,7 +249,7 @@ fun DashScreen(vm: DashViewModel = viewModel()) {
                 ui.lastButton?.let { btn ->
                     Text(
                         "Joystick: $btn",
-                        color = Gold, fontSize = 13.sp, fontFamily = GeistMonoFamily,
+                        color = TextMid, fontSize = 13.sp, fontFamily = GeistMonoFamily,
                         modifier = Modifier.padding(top = 4.dp),
                     )
                 }
@@ -257,25 +257,17 @@ fun DashScreen(vm: DashViewModel = viewModel()) {
             }
         }
 
-        // Circular viewport with streaming aura
+        // The round Tripper face
         Box(
             contentAlignment = Alignment.Center,
-            modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp),
+            modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
         ) {
-            if (streaming) {
-                Box(
-                    Modifier
-                        .size(300.dp)
-                        .clip(RoundedCornerShape(percent = 50))
-                        .background(Brush.radialGradient(listOf(GoldGlow, Color.Transparent), radius = 200f))
-                )
-            }
             // Real Google Maps, clipped to the round Tripper shape.
             Box(
                 modifier = Modifier
                     .size(272.dp)
                     .clip(CircleShape)
-                    .border(6.dp, Color(0xFF0D0F10), CircleShape)
+                    .border(8.dp, Color(0xFF0D0F10), CircleShape)
                     .border(2.dp, Line2, CircleShape),
             ) {
                 OpenDashMap(
@@ -289,7 +281,7 @@ fun DashScreen(vm: DashViewModel = viewModel()) {
             }
         }
 
-        Spacer(Modifier.height(14.dp))
+        Spacer(Modifier.height(16.dp))
 
         // Next-turn banner (real turn-by-turn from the routing engine)
         ui.maneuver?.let { mv ->
@@ -297,48 +289,48 @@ fun DashScreen(vm: DashViewModel = viewModel()) {
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(13.dp))
-                    .background(if (ui.offRoute) Color(0x33D8853E) else GoldTint)
-                    .border(1.dp, if (ui.offRoute) Warn else GoldTint2, RoundedCornerShape(13.dp))
-                    .padding(horizontal = 14.dp, vertical = 11.dp),
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(Surf2)
+                    .border(1.dp, if (ui.offRoute) Warn else Line, RoundedCornerShape(12.dp))
+                    .padding(horizontal = 16.dp, vertical = 12.dp),
             ) {
-                Icon(OpenDashIcons.Navi, null, tint = if (ui.offRoute) Warn else Gold, modifier = Modifier.size(20.dp))
-                Spacer(Modifier.width(11.dp))
+                Icon(OpenDashIcons.Navi, null, tint = if (ui.offRoute) Warn else TextHi, modifier = Modifier.size(20.dp))
+                Spacer(Modifier.width(12.dp))
                 Text(
-                    if (ui.offRoute) "Off route — rerouting…" else mv,
-                    color = TextHi, fontSize = 15.sp, fontWeight = FontWeight.SemiBold,
+                    if (ui.offRoute) "Off route, rerouting…" else mv,
+                    color = TextHi, fontSize = 15.sp, fontWeight = FontWeight.Medium,
                 )
             }
-            Spacer(Modifier.height(10.dp))
+            Spacer(Modifier.height(12.dp))
         }
 
         // Live info strip — real remaining distance, ETA, zoom
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             listOf(
                 Triple(
                     ui.remainingKm?.let { if (it >= 10) "%.0f".format(it) else "%.1f".format(it) } ?: "—",
                     if (ui.remainingKm != null) "km" else "", "Remaining",
                 ),
-                Triple(ui.etaMinutes?.toString() ?: "—", if (ui.etaMinutes != null) "min" else "", "ETA"),
+                Triple(ui.etaMinutes?.toString() ?: "—", if (ui.etaMinutes != null) "min" else "", "Arrive"),
                 Triple("z${ui.mapZoom}", "", "Zoom"),
             ).forEach { (v, u, k) ->
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     modifier = Modifier
                         .weight(1f)
-                        .clip(RoundedCornerShape(13.dp))
+                        .clip(RoundedCornerShape(12.dp))
                         .background(Surf1)
-                        .border(1.dp, Line, RoundedCornerShape(13.dp))
-                        .padding(11.dp),
+                        .border(1.dp, Line, RoundedCornerShape(12.dp))
+                        .padding(12.dp),
                 ) {
                     Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.Center) {
-                        Text(v, color = TextHi, fontSize = 18.sp, fontWeight = FontWeight.SemiBold, fontFamily = GeistMonoFamily)
+                        Text(v, color = TextHi, fontSize = 18.sp, fontWeight = FontWeight.Medium, fontFamily = GeistMonoFamily)
                         if (u.isNotEmpty()) {
-                            Spacer(Modifier.width(3.dp))
+                            Spacer(Modifier.width(4.dp))
                             Text(u, color = TextLo, fontSize = 13.sp, fontFamily = GeistMonoFamily, modifier = Modifier.padding(bottom = 2.dp))
                         }
                     }
-                    Eyebrow(k, Modifier.padding(top = 3.dp))
+                    Eyebrow(k, Modifier.padding(top = 4.dp))
                 }
             }
         }
@@ -352,22 +344,22 @@ fun DashScreen(vm: DashViewModel = viewModel()) {
             modifier = Modifier
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(20.dp))
-                .background(if (adjustMode) GoldTint else Surf1)
-                .border(1.dp, if (adjustMode) GoldTint2 else Line, RoundedCornerShape(20.dp))
+                .background(if (adjustMode) Surf2 else Surf1)
+                .border(1.dp, if (adjustMode) Line3 else Line, RoundedCornerShape(20.dp))
                 .padding(horizontal = 16.dp, vertical = 12.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(OpenDashIcons.Cross, null, tint = if (adjustMode) Gold else TextMid, modifier = Modifier.size(20.dp))
-                Spacer(Modifier.width(11.dp))
+                Icon(OpenDashIcons.Cross, null, tint = if (adjustMode) TextHi else TextMid, modifier = Modifier.size(20.dp))
+                Spacer(Modifier.width(12.dp))
                 Column {
-                    Text("Map adjust mode", color = TextHi, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, fontFamily = GeistFamily)
+                    Text("Map adjust mode", color = TextHi, fontSize = 16.sp, fontWeight = FontWeight.Medium, fontFamily = GeistFamily)
                     Text("Mirrors the bike joystick", color = TextLo, fontSize = 13.5.sp, modifier = Modifier.padding(top = 1.dp))
                 }
             }
             OpenDashToggle(on = adjustMode, onChange = { adjustMode = it })
         }
 
-        Spacer(Modifier.height(10.dp))
+        Spacer(Modifier.height(12.dp))
 
         // Heading-up toggle (rotate map to travel direction)
         Row(
@@ -381,10 +373,10 @@ fun DashScreen(vm: DashViewModel = viewModel()) {
                 .padding(horizontal = 16.dp, vertical = 12.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(OpenDashIcons.Navi, null, tint = if (ui.headingUp) Gold else TextMid, modifier = Modifier.size(20.dp))
-                Spacer(Modifier.width(11.dp))
+                Icon(OpenDashIcons.Navi, null, tint = if (ui.headingUp) TextHi else TextMid, modifier = Modifier.size(20.dp))
+                Spacer(Modifier.width(12.dp))
                 Column {
-                    Text("Heading-up map", color = TextHi, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, fontFamily = GeistFamily)
+                    Text("Heading-up map", color = TextHi, fontSize = 16.sp, fontWeight = FontWeight.Medium, fontFamily = GeistFamily)
                     Text(if (ui.headingUp) "Rotates to travel direction" else "North-up", color = TextLo, fontSize = 13.5.sp, modifier = Modifier.padding(top = 1.dp))
                 }
             }
@@ -403,25 +395,25 @@ fun DashScreen(vm: DashViewModel = viewModel()) {
                 horizontalAlignment = Alignment.CenterHorizontally,
                 modifier = Modifier
                     .weight(1f)
-                    .clip(RoundedCornerShape(18.dp))
+                    .clip(RoundedCornerShape(20.dp))
                     .background(Surf1)
-                    .border(1.dp, Line, RoundedCornerShape(18.dp))
+                    .border(1.dp, Line, RoundedCornerShape(20.dp))
                     .padding(vertical = 16.dp, horizontal = 12.dp),
             ) {
                 Joystick(
                     size = 128.dp,
                     onMove = { v -> joystickVelocity = if (adjustMode) v else Offset.Zero },
                 )
-                Spacer(Modifier.height(9.dp))
+                Spacer(Modifier.height(8.dp))
                 Eyebrow("Pan")
             }
 
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(10.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 OpenDashIconBtn(OpenDashIcons.Plus,  onClick = { vm.zoomIn() },  size = 52.dp)
-                Text("z${ui.mapZoom}", color = Gold, fontSize = 14.sp, fontFamily = GeistMonoFamily, fontWeight = FontWeight.SemiBold)
+                Text("z${ui.mapZoom}", color = TextHi, fontSize = 14.sp, fontFamily = GeistMonoFamily, fontWeight = FontWeight.Medium)
                 OpenDashIconBtn(OpenDashIcons.Minus, onClick = { vm.zoomOut() }, size = 52.dp)
                 OpenDashIconBtn(OpenDashIcons.Recenter, onClick = { vm.recenter(); pan = Offset.Zero }, size = 52.dp, active = true)
             }
@@ -493,7 +485,7 @@ private fun DashEventLogPanel() {
         )
     }
     if (lines.isEmpty()) {
-        Text("Nothing yet besides routine frame acknowledgements.", color = TextLo, fontSize = 13.sp,
+        Text("Nothing yet besides routine frame acknowledgements", color = TextLo, fontSize = 13.sp,
             modifier = Modifier.padding(top = 4.dp))
     }
     lines.take(25).forEach {

@@ -27,7 +27,7 @@ fun OpenDashBarChart(
     val maxVal = data.maxOf { it.value } * 1.12f
 
     Row(
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.Bottom,
         modifier = modifier
             .height(height)
@@ -47,16 +47,16 @@ fun OpenDashBarChart(
                     text = entry.value.toString(),
                     color = if (best) Gold else TextLo,
                     fontSize = 11.sp,
-                    fontWeight = FontWeight.SemiBold,
+                    fontWeight = FontWeight.Medium,
                     fontFamily = GeistMonoFamily,
-                    modifier = Modifier.padding(bottom = 7.dp),
+                    modifier = Modifier.padding(bottom = 8.dp),
                 )
 
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(barH.dp)
-                        .clip(RoundedCornerShape(6.dp))
+                        .clip(RoundedCornerShape(8.dp))
                         .drawBehind {
                             if (best) {
                                 drawRect(
@@ -73,7 +73,7 @@ fun OpenDashBarChart(
                     color = TextLo,
                     fontSize = 10.5.sp,
                     fontFamily = GeistMonoFamily,
-                    modifier = Modifier.padding(top = 7.dp),
+                    modifier = Modifier.padding(top = 8.dp),
                 )
             }
         }

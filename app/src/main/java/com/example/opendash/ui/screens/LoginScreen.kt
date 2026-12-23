@@ -79,18 +79,12 @@ fun LoginScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(
-                Brush.radialGradient(
-                    colorStops = arrayOf(0f to Color(0xFF15191B), 0.6f to Bg1),
-                    center = Offset(0.5f, 0f),
-                    radius = Float.MAX_VALUE,
-                )
-            ),
+            .background(Bg1),
     ) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(horizontal = 22.dp),
+                .padding(horizontal = 24.dp),
         ) {
             // Brand
             Column(
@@ -106,30 +100,30 @@ fun LoginScreen(
                     live = true,
                 )
 
-                Spacer(Modifier.height(30.dp))
+                Spacer(Modifier.height(32.dp))
 
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        "OpenDash",
+                        "Aditya Dash",
                         color = TextHi,
                         fontFamily = GeistMonoFamily,
-                        fontWeight = FontWeight.Bold,
+                        fontWeight = FontWeight.Medium,
                         fontSize = 32.sp,
                         letterSpacing = 0.16.sp,
                     )
-                    Spacer(Modifier.width(9.dp))
+                    Spacer(Modifier.width(8.dp))
                     Box(Modifier.size(8.dp).clip(CircleShape).background(Gold))
                 }
 
                 Spacer(Modifier.height(12.dp))
 
                 Text(
-                    "Your Himalayan's co-pilot.\nRoutes to the dash, eyes on the road.",
+                    "Google Maps on the Himalayan's round dash,\nwith the phone screen off",
                     color = TextMid,
                     fontSize = 16.sp,
                     lineHeight = 21.sp,
                     textAlign = TextAlign.Center,
-                    modifier = Modifier.widthIn(max = 250.dp),
+                    modifier = Modifier.widthIn(max = 252.dp),
                 )
             }
 
@@ -165,7 +159,7 @@ fun LoginScreen(
                                 disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
                             ),
                         ) {
-                            Text("G", color = Color(0xFF4285F4), fontWeight = FontWeight.Bold, fontSize = 18.sp)
+                            Text("G", color = Color(0xFF4285F4), fontWeight = FontWeight.Medium, fontSize = 18.sp)
                             Spacer(Modifier.width(12.dp))
                             Text(
                                 if (loading) "Signing in…" else "Continue with Google",
@@ -173,7 +167,7 @@ fun LoginScreen(
                             )
                         }
                     }
-                    Spacer(Modifier.height(14.dp))
+                    Spacer(Modifier.height(16.dp))
                 }
 
                 // Always available: use the app locally without an account (no sync).
@@ -191,20 +185,20 @@ fun LoginScreen(
                     Text(
                         if (authState.syncAvailable) "Continue without signing in" else "Continue",
                         fontSize = 15.sp,
-                        fontWeight = FontWeight.SemiBold,
+                        fontWeight = FontWeight.Medium,
                         textAlign = TextAlign.Center,
                     )
                 }
 
-                Spacer(Modifier.height(18.dp))
+                Spacer(Modifier.height(20.dp))
 
                 Row(
                     horizontalArrangement = Arrangement.Center,
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier.fillMaxWidth(),
                 ) {
-                    Box(Modifier.size(5.dp).clip(CircleShape).background(TextLo))
-                    Spacer(Modifier.width(7.dp))
+                    Box(Modifier.size(4.dp).clip(CircleShape).background(TextLo))
+                    Spacer(Modifier.width(8.dp))
                     Text(
                         if (authState.syncAvailable) "Sign in to sync across devices · data stays local otherwise"
                         else "Local only · add a Firebase project to sync across devices",

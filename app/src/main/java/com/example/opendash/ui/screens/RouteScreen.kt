@@ -93,25 +93,25 @@ fun RouteScreen(
                     .background(
                         Brush.verticalGradient(listOf(Color(0xD9080C0C), Color.Transparent))
                     )
-                    .padding(horizontal = 16.dp, vertical = 14.dp),
+                    .padding(horizontal = 16.dp, vertical = 16.dp),
             ) {
                 OpenDashIconBtn(
                     OpenDashIcons.ChevronLeft,
                     onClick = onBack,
                     size = 56.dp,
                     contentDescription = "Back",
-                    modifier = Modifier.background(Color.Black, IconBtnShape),
+                    modifier = Modifier.background(Bg1, IconBtnShape),
                 )
                 Spacer(Modifier.width(12.dp))
                 OpenDashChip(
                     when {
                         routeState.isResolving -> "Resolving link…"
-                        dest == null -> "Search below or share from Google Maps"
+                        dest == null -> "Search or share from Google Maps"
                         else -> "Route preview"
                     },
                     tone = if (routeState.isResolving) ChipTone.Gold else ChipTone.Neutral,
                     icon = OpenDashIcons.Share,
-                    modifier = Modifier.background(Color.Black, CircleShape),
+                    modifier = Modifier.background(Bg1, ChipShape),
                 )
             }
         }
@@ -124,7 +124,7 @@ fun RouteScreen(
                 .clip(RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
                 .background(Bg1)
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 18.dp, vertical = 8.dp)
+                .padding(horizontal = 20.dp, vertical = 8.dp)
                 .padding(bottom = 20.dp),
         ) {
             // Drag handle
@@ -150,16 +150,16 @@ fun RouteScreen(
                     modifier = Modifier
                         .size(44.dp)
                         .clip(RoundedCornerShape(16.dp))
-                        .background(GoldTint),
+                        .background(Surf2),
                 ) {
-                    Icon(OpenDashIcons.LocationPin, contentDescription = null, tint = Gold, modifier = Modifier.size(22.dp))
+                    Icon(OpenDashIcons.LocationPin, contentDescription = null, tint = TextHi, modifier = Modifier.size(24.dp))
                 }
                 Spacer(Modifier.width(12.dp))
                 Column {
                     if (routeState.isResolving) {
-                        Text("Resolving…", color = TextLo, fontSize = 26.sp, fontWeight = FontWeight.Bold, fontFamily = GeistFamily, letterSpacing = (-0.38).sp)
+                        Text("Resolving…", color = TextLo, fontSize = 26.sp, fontWeight = FontWeight.Medium, fontFamily = GeistFamily, letterSpacing = 0.sp)
                     } else {
-                        Text(destName, color = TextHi, fontSize = 26.sp, fontWeight = FontWeight.Bold, fontFamily = GeistFamily, letterSpacing = (-0.38).sp)
+                        Text(destName, color = TextHi, fontSize = 26.sp, fontWeight = FontWeight.Medium, fontFamily = GeistFamily, letterSpacing = 0.sp)
                     }
                     if (destSub.isNotBlank()) {
                         Text(destSub, color = TextMid, fontSize = 15.sp, fontFamily = GeistMonoFamily, modifier = Modifier.padding(top = 2.dp))
@@ -167,7 +167,7 @@ fun RouteScreen(
                 }
             }
 
-            Spacer(Modifier.height(18.dp))
+            Spacer(Modifier.height(20.dp))
 
             // Route stats (real values once routing completes)
             val routing = routeState.routing
@@ -176,17 +176,17 @@ fun RouteScreen(
                 Triple(if (routing) "…" else (routeState.durationText ?: "—"), "", "Duration"),
                 Triple(if (routing) "…" else (routeState.etaText ?: "—"), "", "Arrive"),
             )
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 statsList.forEach { (v, u, k) ->
                     Column(
                         modifier = Modifier
                             .weight(1f)
                             .clip(RoundedCornerShape(20.dp))
                             .background(Surf2)
-                            .padding(14.dp),
+                            .padding(16.dp),
                     ) {
                         Row(verticalAlignment = Alignment.Bottom) {
-                            Text(v, color = TextHi, fontSize = 24.sp, fontWeight = FontWeight.SemiBold, fontFamily = GeistMonoFamily, maxLines = 1)
+                            Text(v, color = TextHi, fontSize = 24.sp, fontWeight = FontWeight.Medium, fontFamily = GeistMonoFamily, maxLines = 1)
                             Spacer(Modifier.width(4.dp))
                             Text(u, color = TextLo, fontSize = 13.sp, fontFamily = GeistMonoFamily, modifier = Modifier.padding(bottom = 2.dp))
                         }
@@ -200,14 +200,14 @@ fun RouteScreen(
             Row(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.fillMaxWidth().padding(bottom = 9.dp),
+                modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp),
             ) {
                 Eyebrow("Voice in earbuds")
                 Icon(
                     if (voice == "Off") OpenDashIcons.SpeakerOff else OpenDashIcons.Speaker,
                     contentDescription = null,
-                    tint = if (voice == "Off") TextLo else Gold,
-                    modifier = Modifier.size(18.dp),
+                    tint = TextMid,
+                    modifier = Modifier.size(20.dp),
                 )
             }
 
@@ -221,7 +221,7 @@ fun RouteScreen(
                         else   -> com.example.opendash.dash.nav.VoiceMode.CHIME
                     })
                 },
-                modifier = Modifier.fillMaxWidth().padding(bottom = 22.dp),
+                modifier = Modifier.fillMaxWidth().padding(bottom = 24.dp),
             )
 
             val canStart = dest?.lat != null && dest.lng != null && !routeState.isResolving
@@ -241,7 +241,7 @@ fun RouteScreen(
             )
 
             if (canStart) {
-                Spacer(Modifier.height(10.dp))
+                Spacer(Modifier.height(12.dp))
                 OpenDashBtn(
                     label = "Save place",
                     onClick = { showSave = true },
@@ -254,9 +254,9 @@ fun RouteScreen(
 
             // ── Saved destinations ──
             if (savedList.isNotEmpty()) {
-                Spacer(Modifier.height(22.dp))
-                Eyebrow("Saved destinations", Modifier.padding(bottom = 6.dp, start = 4.dp))
-                OpenDashCard(modifier = Modifier.fillMaxWidth(), padding = 6.dp) {
+                Spacer(Modifier.height(24.dp))
+                Eyebrow("Saved destinations", Modifier.padding(bottom = 8.dp, start = 4.dp))
+                OpenDashCard(modifier = Modifier.fillMaxWidth(), padding = 8.dp) {
                     savedList.forEachIndexed { i, loc ->
                         if (i > 0) OpenDashDivider(Modifier.padding(horizontal = 4.dp))
                         Row(
@@ -265,15 +265,15 @@ fun RouteScreen(
                                 .fillMaxWidth()
                                 .clip(RoundedCornerShape(16.dp))
                                 .clickable { routeViewModel.selectSaved(loc) }
-                                .padding(horizontal = 6.dp, vertical = 12.dp),
+                                .padding(horizontal = 8.dp, vertical = 12.dp),
                         ) {
                             Box(
                                 contentAlignment = Alignment.Center,
-                                modifier = Modifier.size(40.dp).clip(RoundedCornerShape(11.dp)).background(GoldTint),
-                            ) { Icon(OpenDashIcons.LocationPin, null, tint = Gold, modifier = Modifier.size(20.dp)) }
-                            Spacer(Modifier.width(13.dp))
+                                modifier = Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).background(Surf2),
+                            ) { Icon(OpenDashIcons.LocationPin, null, tint = TextMid, modifier = Modifier.size(20.dp)) }
+                            Spacer(Modifier.width(12.dp))
                             Column(Modifier.weight(1f)) {
-                                Text(loc.name, color = TextHi, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, fontFamily = GeistFamily, maxLines = 1)
+                                Text(loc.name, color = TextHi, fontSize = 16.sp, fontWeight = FontWeight.Medium, fontFamily = GeistFamily, maxLines = 1)
                                 Text(
                                     if (loc.note.isNotBlank()) loc.note else "%.4f, %.4f".format(loc.lat, loc.lng),
                                     color = TextLo, fontSize = 14.sp, fontFamily = GeistMonoFamily,
@@ -341,7 +341,7 @@ private fun DestinationSearch(routeViewModel: RouteViewModel) {
         keyboardActions = androidx.compose.foundation.text.KeyboardActions(
             onSearch = { routeViewModel.search(query); keyboard?.hide() },
         ),
-        shape = RoundedCornerShape(18.dp),
+        shape = RoundedCornerShape(20.dp),
         textStyle = androidx.compose.ui.text.TextStyle(fontSize = 18.sp),
         modifier = Modifier.fillMaxWidth().heightIn(min = 60.dp),
     )
@@ -354,7 +354,7 @@ private fun DestinationSearch(routeViewModel: RouteViewModel) {
     }
     if (results.isNotEmpty()) {
         Spacer(Modifier.height(8.dp))
-        OpenDashCard(modifier = Modifier.fillMaxWidth(), padding = 6.dp) {
+        OpenDashCard(modifier = Modifier.fillMaxWidth(), padding = 8.dp) {
             results.forEachIndexed { i, hit ->
                 if (i > 0) OpenDashDivider(Modifier.padding(horizontal = 4.dp))
                 Row(
@@ -370,10 +370,10 @@ private fun DestinationSearch(routeViewModel: RouteViewModel) {
                         .heightIn(min = 64.dp)
                         .padding(horizontal = 8.dp, vertical = 12.dp),
                 ) {
-                    Icon(OpenDashIcons.LocationPin, null, tint = Gold, modifier = Modifier.size(24.dp))
+                    Icon(OpenDashIcons.LocationPin, null, tint = TextMid, modifier = Modifier.size(24.dp))
                     Spacer(Modifier.width(12.dp))
                     Column(Modifier.weight(1f)) {
-                        Text(hit.name, color = TextHi, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, fontFamily = GeistFamily, maxLines = 1)
+                        Text(hit.name, color = TextHi, fontSize = 16.sp, fontWeight = FontWeight.Medium, fontFamily = GeistFamily, maxLines = 1)
                         if (hit.detail.isNotBlank()) Text(
                             hit.detail, color = TextLo, fontSize = 14.sp,
                             modifier = Modifier.padding(top = 2.dp), maxLines = 2,
@@ -391,7 +391,7 @@ private fun SaveLocationDialog(defaultName: String, onSave: (String, String) -> 
     var note by remember { mutableStateOf("") }
     androidx.compose.material3.AlertDialog(
         onDismissRequest = onDismiss,
-        confirmButton = { androidx.compose.material3.TextButton(enabled = name.isNotBlank(), onClick = { onSave(name.trim(), note.trim()) }) { Text("Save", color = if (name.isNotBlank()) Gold else TextLo) } },
+        confirmButton = { androidx.compose.material3.TextButton(enabled = name.isNotBlank(), onClick = { onSave(name.trim(), note.trim()) }) { Text("Save", color = if (name.isNotBlank()) TextHi else TextLo) } },
         dismissButton = { androidx.compose.material3.TextButton(onClick = onDismiss) { Text("Cancel", color = TextMid) } },
         title = { Text("Save destination", color = TextHi) },
         text = {
@@ -410,7 +410,7 @@ private fun EditLocationDialog(loc: com.example.opendash.data.SavedLocation, onS
     var note by remember { mutableStateOf(loc.note) }
     androidx.compose.material3.AlertDialog(
         onDismissRequest = onDismiss,
-        confirmButton = { androidx.compose.material3.TextButton(enabled = name.isNotBlank(), onClick = { onSave(name.trim(), note.trim()) }) { Text("Save", color = if (name.isNotBlank()) Gold else TextLo) } },
+        confirmButton = { androidx.compose.material3.TextButton(enabled = name.isNotBlank(), onClick = { onSave(name.trim(), note.trim()) }) { Text("Save", color = if (name.isNotBlank()) TextHi else TextLo) } },
         dismissButton = { androidx.compose.material3.TextButton(onClick = onDelete) { Text("Delete", color = Alert) } },
         title = { Text("Edit destination", color = TextHi) },
         text = {

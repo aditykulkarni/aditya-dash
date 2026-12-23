@@ -86,16 +86,16 @@ fun ExpensesScreen(vm: GarageViewModel = viewModel()) {
             modifier = Modifier
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
-                .padding(18.dp)
+                .padding(20.dp)
                 .padding(bottom = 96.dp),
         ) {
             ScreenHeader(title = "My Expenses")
 
             OpenDashCard(modifier = Modifier.fillMaxWidth(), padding = 16.dp) {
-                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
                     Column {
                         Text("Total", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 14.sp)
-                        Text("₹${"%,.0f".format(total)}", color = MaterialTheme.colorScheme.primary, fontSize = 30.sp, fontWeight = FontWeight.SemiBold, fontFamily = GeistMonoFamily)
+                        Text("₹${"%,.0f".format(total)}", color = MaterialTheme.colorScheme.primary, fontSize = 30.sp, fontWeight = FontWeight.Medium, fontFamily = GeistMonoFamily)
                     }
                     ExpensePeriodSelector(
                         periods = periods,
@@ -115,7 +115,7 @@ fun ExpensesScreen(vm: GarageViewModel = viewModel()) {
             }
 
             Row(
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
                 modifier = Modifier
                     .fillMaxWidth()
                     .horizontalScroll(rememberScrollState())
@@ -131,9 +131,9 @@ fun ExpensesScreen(vm: GarageViewModel = viewModel()) {
                 }
             }
 
-            OpenDashCard(modifier = Modifier.fillMaxWidth(), padding = 6.dp) {
+            OpenDashCard(modifier = Modifier.fillMaxWidth(), padding = 8.dp) {
                 if (shown.isEmpty()) {
-                    Text("No expenses for this category and period.", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 15.sp, modifier = Modifier.padding(14.dp))
+                    Text("No expenses for this category and period", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 15.sp, modifier = Modifier.padding(16.dp))
                 }
                 shown.forEachIndexed { i, expense ->
                     if (i > 0) OpenDashDivider(Modifier.padding(horizontal = 4.dp))
@@ -152,7 +152,7 @@ fun ExpensesScreen(vm: GarageViewModel = viewModel()) {
                 .align(Alignment.BottomCenter)
                 .fillMaxWidth()
                 .navigationBarsPadding()
-                .padding(18.dp),
+                .padding(20.dp),
         )
     }
 
@@ -184,7 +184,7 @@ private fun ExpenseFilterChip(label: String, selected: Boolean, color: Color, on
             .background(if (selected) MaterialTheme.colorScheme.surfaceContainerHigh else Color.Transparent)
             .border(1.dp, if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant, CircleShape)
             .clickable(onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 9.dp),
+            .padding(horizontal = 16.dp, vertical = 8.dp),
     ) {
         Box(Modifier.size(12.dp).clip(CircleShape).background(if (label == "All Expenses") MaterialTheme.colorScheme.onSurface else color))
         Spacer(Modifier.width(8.dp))
@@ -196,15 +196,15 @@ private fun ExpenseFilterChip(label: String, selected: Boolean, color: Color, on
 private fun ExpenseListRow(expense: Expense) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 14.dp),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 16.dp),
     ) {
         Column(Modifier.weight(1f)) {
             Text(expense.category, color = MaterialTheme.colorScheme.onSurface, fontSize = 16.sp, fontFamily = GeistFamily)
-            Text(expense.note.ifBlank { dfExpense.format(Date(expense.dateMs)) }, color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 14.5.sp, modifier = Modifier.padding(top = 3.dp), maxLines = 1)
+            Text(expense.note.ifBlank { dfExpense.format(Date(expense.dateMs)) }, color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 14.5.sp, modifier = Modifier.padding(top = 4.dp), maxLines = 1)
         }
         Column(horizontalAlignment = Alignment.End) {
-            Text("₹${"%,.0f".format(expense.amount)}", color = MaterialTheme.colorScheme.onSurface, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, fontFamily = GeistMonoFamily)
-            Text(dfExpense.format(Date(expense.dateMs)), color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.5.sp, modifier = Modifier.padding(top = 3.dp))
+            Text("₹${"%,.0f".format(expense.amount)}", color = MaterialTheme.colorScheme.onSurface, fontSize = 16.sp, fontWeight = FontWeight.Medium, fontFamily = GeistMonoFamily)
+            Text(dfExpense.format(Date(expense.dateMs)), color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.5.sp, modifier = Modifier.padding(top = 4.dp))
         }
     }
 }
@@ -282,13 +282,13 @@ private fun AddExpenseScreenDialog(
                     }
                 }
 
-                Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth().padding(top = 12.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth().padding(top = 12.dp)) {
                     ExpenseField(date, { date = it }, "Date", Modifier.weight(1f))
                     ExpenseField(time, { time = it }, "Time", Modifier.weight(1f))
                 }
 
                 if (category == "Fuel") {
-                    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 10.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 12.dp)) {
                         OpenDashBtn(
                             if (fullTank) "Full tank" else "Partial tank",
                             onClick = { fullTank = !fullTank },
@@ -304,12 +304,12 @@ private fun AddExpenseScreenDialog(
                             .clip(RoundedCornerShape(16.dp))
                             .background(MaterialTheme.colorScheme.surfaceContainer)
                             .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(16.dp))
-                            .padding(horizontal = 14.dp, vertical = 12.dp),
+                            .padding(horizontal = 16.dp, vertical = 12.dp),
                     ) {
                         Text("Motorcycle", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 14.sp)
-                        Text(vehicle, color = MaterialTheme.colorScheme.onSurface, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 3.dp))
+                        Text(vehicle, color = MaterialTheme.colorScheme.onSurface, fontSize = 15.sp, fontWeight = FontWeight.Medium, modifier = Modifier.padding(top = 4.dp))
                     }
-                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
                         ExpenseField(odometer, { odometer = it }, "Odometer (km)", Modifier.weight(1f), KeyboardType.Number)
                         ExpenseField(fuelQty, { fuelQty = it }, "Fuel quantity", Modifier.weight(1f), KeyboardType.Decimal)
                     }
@@ -321,7 +321,7 @@ private fun AddExpenseScreenDialog(
                     }
                     if (category == "Repairs") {
                         Text("Did you replace any parts?", color = MaterialTheme.colorScheme.onSurface, fontSize = 16.sp, modifier = Modifier.padding(top = 12.dp))
-                        Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
                             OpenDashBtn("Yes", onClick = { partsReplaced = true }, icon = OpenDashIcons.Check, variant = if (partsReplaced) BtnVariant.Primary else BtnVariant.Secondary, size = BtnSize.Sm, modifier = Modifier.weight(1f))
                             OpenDashBtn("No", onClick = { partsReplaced = false }, icon = OpenDashIcons.Check, variant = if (!partsReplaced) BtnVariant.Primary else BtnVariant.Secondary, size = BtnSize.Sm, modifier = Modifier.weight(1f))
                         }
@@ -349,7 +349,7 @@ private fun AddExpenseScreenDialog(
                     icon = OpenDashIcons.Plus,
                     variant = BtnVariant.Ghost,
                     size = BtnSize.Sm,
-                    modifier = Modifier.padding(top = 10.dp),
+                    modifier = Modifier.padding(top = 12.dp),
                 )
             }
         },
@@ -373,7 +373,7 @@ private fun ExpenseExportSheet(periodLabel: String, onDismiss: () -> Unit, onExc
         containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
         title = { Text("Export $periodLabel", color = MaterialTheme.colorScheme.onSurface) },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
                 OpenDashBtn("Excel / CSV", onClick = onExcel, icon = OpenDashIcons.Chart, variant = BtnVariant.Secondary, size = BtnSize.Md, modifier = Modifier.fillMaxWidth())
                 OpenDashBtn("Document", onClick = onDoc, icon = OpenDashIcons.Share, variant = BtnVariant.Secondary, size = BtnSize.Md, modifier = Modifier.fillMaxWidth())
             }
@@ -479,10 +479,10 @@ private fun ExpensePeriodSelector(
                 .clip(RoundedCornerShape(16.dp))
                 .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(16.dp))
                 .clickable { expanded = true }
-                .padding(horizontal = 9.dp, vertical = 9.dp),
+                .padding(horizontal = 8.dp, vertical = 8.dp),
         ) {
-            Icon(OpenDashIcons.Cal, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(17.dp))
-            Spacer(Modifier.width(6.dp))
+            Icon(OpenDashIcons.Cal, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(16.dp))
+            Spacer(Modifier.width(8.dp))
             Text(selected.label, color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp, maxLines = 1)
         }
         DropdownMenu(

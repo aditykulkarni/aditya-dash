@@ -100,7 +100,7 @@ fun Joystick(
                 .size(44.dp)
                 .offset { androidx.compose.ui.unit.IntOffset(knobOffset.x.toInt(), knobOffset.y.toInt()) }
         ) {
-            val r = 22.dp.toPx()
+            val r = 24.dp.toPx()
             drawCircle(
                 brush = Brush.linearGradient(
                     listOf(GoldBright, GoldDeep),
@@ -116,7 +116,7 @@ fun Joystick(
                 style = Stroke(1.dp.toPx()),
             )
             // Dimple
-            drawCircle(Color(0xFF1A1402).copy(alpha = 0.5f), radius = 6.dp.toPx())
+            drawCircle(Color(0xFF1A1402).copy(alpha = 0.5f), radius = 8.dp.toPx())
         }
     }
 }

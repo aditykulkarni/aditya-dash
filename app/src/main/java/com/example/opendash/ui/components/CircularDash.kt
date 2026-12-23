@@ -44,19 +44,6 @@ fun CircularDash(
     compact: Boolean = false,
     modifier: Modifier = Modifier,
 ) {
-    // Live ring pulse animation
-    val infiniteTransition = rememberInfiniteTransition(label = "live-ring")
-    val ringScale by infiniteTransition.animateFloat(
-        initialValue = 0.7f, targetValue = 2.0f,
-        animationSpec = infiniteRepeatable(tween(2200, easing = LinearEasing)),
-        label = "ring-scale",
-    )
-    val ringAlpha by infiniteTransition.animateFloat(
-        initialValue = 0.7f, targetValue = 0f,
-        animationSpec = infiniteRepeatable(tween(2200, easing = LinearEasing)),
-        label = "ring-alpha",
-    )
-
     Box(
         contentAlignment = Alignment.Center,
         modifier = modifier
@@ -64,15 +51,15 @@ fun CircularDash(
             // Outer bezel rings via border layering
             .border(2.dp, Color(0xFF232729), CircleShape)
             .padding(2.dp)
-            .border(6.dp, Color(0xFF0D0F10), CircleShape)
-            .padding(6.dp)
+            .border(8.dp, Color(0xFF0D0F10), CircleShape)
+            .padding(8.dp)
             .clip(CircleShape)
             .background(
                 Brush.radialGradient(
                     colorStops = arrayOf(
-                        0f to Color(0xFF14201F),
-                        0.7f to Color(0xFF0C1413),
-                        1f to Color(0xFF070B0B),
+                        0f to Color(0xFF17191B),
+                        0.7f to Color(0xFF0F1112),
+                        1f to Color(0xFF09090A),
                     )
                 )
             ),
@@ -97,30 +84,17 @@ fun CircularDash(
             drawTickRing()
         }
 
-        // Live ring pulse (behind the rider marker)
-        if (live) {
-            Canvas(Modifier.fillMaxSize()) {
-                // this.size is DrawScope.size (px)
-                drawCircle(
-                    color = Gold.copy(alpha = ringAlpha * 0.5f),
-                    radius = this.size.minDimension * 0.12f * ringScale,
-                    center = center,
-                    style = Stroke(width = 2.dp.toPx()),
-                )
-            }
-        }
-
         // Rider marker (centre, fixed) — 26dp canvas
-        Canvas(Modifier.size(26.dp)) {
+        Canvas(Modifier.size(28.dp)) {
             val cx = this.size.width / 2f
             val cy = this.size.height / 2f
-            val r9 = 9.dp.toPx()
+            val r9 = 8.dp.toPx()
             drawCircle(color = Color(0xFF0C1413), radius = r9, center = Offset(cx, cy))
             drawCircle(color = Gold, radius = r9, center = Offset(cx, cy), style = Stroke(1.5.dp.toPx()))
             val path = Path().apply {
                 moveTo(cx, 2.dp.toPx())
                 lineTo(this@Canvas.size.width - 2.dp.toPx(), this@Canvas.size.height - 2.dp.toPx())
-                lineTo(cx, this@Canvas.size.height - 5.dp.toPx())
+                lineTo(cx, this@Canvas.size.height - 4.dp.toPx())
                 lineTo(2.dp.toPx(), this@Canvas.size.height - 2.dp.toPx())
                 close()
             }
@@ -132,7 +106,7 @@ fun CircularDash(
             "N",
             color = Gold,
             fontFamily = GeistMonoFamily,
-            fontWeight = FontWeight.Bold,
+            fontWeight = FontWeight.Medium,
             fontSize = (size.value * 0.05f).sp,
             modifier = Modifier
                 .align(Alignment.TopCenter)
@@ -150,13 +124,13 @@ fun CircularDash(
                     .clip(CircleShape)
                     .background(Color(0xD00C0C0C))
                     .border(1.dp, GoldTint2, CircleShape)
-                    .padding(horizontal = 13.dp, vertical = 5.dp),
+                    .padding(horizontal = 12.dp, vertical = 4.dp),
             ) {
                 Text(
                     distance,
                     color = TextHi,
                     fontFamily = GeistMonoFamily,
-                    fontWeight = FontWeight.SemiBold,
+                    fontWeight = FontWeight.Medium,
                     fontSize = (size.value * 0.062f).sp,
                 )
             }
@@ -166,9 +140,9 @@ fun CircularDash(
                 street,
                 color = TextHi,
                 fontFamily = GeistFamily,
-                fontWeight = FontWeight.SemiBold,
+                fontWeight = FontWeight.Medium,
                 fontSize = (size.value * 0.052f).sp,
-                letterSpacing = (-0.1).sp,
+                letterSpacing = 0.sp,
                 maxLines = 1,
                 modifier = Modifier
                     .align(Alignment.BottomCenter)

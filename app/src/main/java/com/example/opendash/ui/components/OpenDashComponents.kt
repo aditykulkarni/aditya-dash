@@ -45,24 +45,24 @@ import androidx.compose.ui.unit.sp
 import com.example.opendash.ui.theme.*
 
 // ---- Shape constants ----
-val CardShape    = RoundedCornerShape(20.dp)
-val BtnShape     = RoundedCornerShape(16.dp)
-val InputShape   = RoundedCornerShape(16.dp)
-val ChipShape    = CircleShape
-val IconBtnShape = CircleShape
+val CardShape    = RoundedCornerShape(16.dp)
+val BtnShape     = RoundedCornerShape(12.dp)
+val InputShape   = RoundedCornerShape(12.dp)
+val ChipShape    = RoundedCornerShape(8.dp)
+val IconBtnShape = RoundedCornerShape(12.dp)
 
 // ---- Card ----
 @Composable
 fun OpenDashCard(
     modifier: Modifier = Modifier,
     glow: Boolean = false,
-    padding: Dp = 18.dp,
+    padding: Dp = 20.dp,
     onClick: (() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit
 ) {
     val border = BorderStroke(
         1.dp,
-        if (glow) MaterialTheme.colorScheme.primary.copy(alpha = 0.4f) else MaterialTheme.colorScheme.outlineVariant,
+        MaterialTheme.colorScheme.outlineVariant,
     )
 
     Surface(
@@ -70,8 +70,8 @@ fun OpenDashCard(
         shape = CardShape,
         color = MaterialTheme.colorScheme.surfaceContainer,
         contentColor = MaterialTheme.colorScheme.onSurface,
-        tonalElevation = if (glow) 4.dp else 0.dp,
-        shadowElevation = if (glow) 2.dp else 0.dp,
+        tonalElevation = 0.dp,
+        shadowElevation = 0.dp,
         border = border,
     ) {
         Column(
@@ -86,7 +86,7 @@ fun OpenDashCard(
 @Composable
 fun OpenDashSurfaceCard(
     modifier: Modifier = Modifier,
-    padding: Dp = 18.dp,
+    padding: Dp = 20.dp,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Surface(
@@ -114,9 +114,9 @@ fun OpenDashBtn(
     size: BtnSize = BtnSize.Md,
     enabled: Boolean = true,
 ) {
-    val height = when (size) { BtnSize.Lg -> 72.dp; BtnSize.Md -> 56.dp; BtnSize.Sm -> 48.dp }
-    val fontSize = when (size) { BtnSize.Lg -> 20.sp; BtnSize.Md -> 17.sp; BtnSize.Sm -> 15.sp }
-    val iconSize = when (size) { BtnSize.Lg -> 26.dp; BtnSize.Sm -> 20.dp; else -> 22.dp }
+    val height = when (size) { BtnSize.Lg -> 56.dp; BtnSize.Md -> 52.dp; BtnSize.Sm -> 48.dp }
+    val fontSize = when (size) { BtnSize.Lg -> 18.sp; BtnSize.Md -> 16.sp; BtnSize.Sm -> 15.sp }
+    val iconSize = 20.dp
     val enabledContentColor = when (variant) {
         BtnVariant.Primary -> MaterialTheme.colorScheme.onPrimary
         BtnVariant.Secondary -> MaterialTheme.colorScheme.onSurface
@@ -136,12 +136,12 @@ fun OpenDashBtn(
                 tint = resolvedContentColor,
                 modifier = Modifier.size(iconSize),
             )
-            Spacer(Modifier.width(9.dp))
+            Spacer(Modifier.width(8.dp))
         }
         Text(
             text = label,
             fontSize = fontSize,
-            fontWeight = FontWeight.Bold,
+            fontWeight = FontWeight.Medium,
             fontFamily = GeistFamily,
             color = resolvedContentColor,
             letterSpacing = 0.sp,
@@ -154,7 +154,7 @@ fun OpenDashBtn(
             onClick = onClick,
             modifier = modifier.heightIn(min = height),
             enabled = enabled,
-            shapes = ButtonDefaults.shapes(),
+            shapes = ButtonDefaults.shapes(shape = BtnShape, pressedShape = BtnShape),
             colors = ButtonDefaults.buttonColors(
                 containerColor = MaterialTheme.colorScheme.primary,
                 contentColor = MaterialTheme.colorScheme.onPrimary,
@@ -164,17 +164,17 @@ fun OpenDashBtn(
             onClick = onClick,
             modifier = modifier.heightIn(min = height),
             enabled = enabled,
-            shapes = ButtonDefaults.shapes(),
+            shapes = ButtonDefaults.shapes(shape = BtnShape, pressedShape = BtnShape),
             colors = ButtonDefaults.outlinedButtonColors(
                 contentColor = MaterialTheme.colorScheme.onSurface,
             ),
-            border = BorderStroke(2.dp, MaterialTheme.colorScheme.outline),
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
         ) { content() }
         BtnVariant.Ghost -> TextButton(
             onClick = onClick,
             modifier = modifier.heightIn(min = height),
             enabled = enabled,
-            shapes = ButtonDefaults.shapes(),
+            shapes = ButtonDefaults.shapes(shape = BtnShape, pressedShape = BtnShape),
             colors = ButtonDefaults.textButtonColors(
                 contentColor = MaterialTheme.colorScheme.onSurface,
             ),
@@ -183,11 +183,11 @@ fun OpenDashBtn(
             onClick = onClick,
             modifier = modifier.heightIn(min = height),
             enabled = enabled,
-            shapes = ButtonDefaults.shapes(),
+            shapes = ButtonDefaults.shapes(shape = BtnShape, pressedShape = BtnShape),
             colors = ButtonDefaults.outlinedButtonColors(
                 contentColor = MaterialTheme.colorScheme.error,
             ),
-            border = BorderStroke(2.dp, MaterialTheme.colorScheme.error),
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.error.copy(alpha = 0.5f)),
         ) { content() }
     }
 }
@@ -206,7 +206,7 @@ fun OpenDashIconBtn(
 ) {
     IconButton(
         onClick = onClick,
-        shapes = IconButtonDefaults.shapes(),
+        shapes = IconButtonDefaults.shapes(shape = IconBtnShape, pressedShape = IconBtnShape),
         modifier = modifier
             .size(maxOf(size, 48.dp)),
         colors = IconButtonDefaults.iconButtonColors(
@@ -241,18 +241,18 @@ fun OpenDashChip(
         onClick = {},
         enabled = false,
         modifier = modifier
-            .heightIn(min = 36.dp),
+            .heightIn(min = 32.dp),
         label = {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
-                if (dot) Box(Modifier.size(7.dp).clip(CircleShape).background(labelColor))
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (dot) Box(Modifier.size(8.dp).clip(CircleShape).background(labelColor))
                 Text(
-                    label, color = labelColor, fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
+                    label, color = labelColor, fontSize = 14.sp, fontWeight = FontWeight.Medium,
                     fontFamily = GeistFamily, maxLines = 1,
                 )
             }
         },
         leadingIcon = icon?.let {
-            { Icon(it, contentDescription = null, tint = labelColor, modifier = Modifier.size(17.dp)) }
+            { Icon(it, contentDescription = null, tint = labelColor, modifier = Modifier.size(16.dp)) }
         },
         shape = ChipShape,
         border = AssistChipDefaults.assistChipBorder(
@@ -300,7 +300,7 @@ fun OpenDashSegmented(
                 selected = opt == selected,
                 onClick = { onSelect(opt) },
                 modifier = Modifier.heightIn(min = 56.dp),
-                shape = SegmentedButtonDefaults.itemShape(index = index, count = options.size),
+                shape = SegmentedButtonDefaults.itemShape(index = index, count = options.size, baseShape = RoundedCornerShape(12.dp)),
                 colors = SegmentedButtonDefaults.colors(
                     activeContainerColor = MaterialTheme.colorScheme.onSurface,
                     activeContentColor = MaterialTheme.colorScheme.surface,
@@ -314,7 +314,7 @@ fun OpenDashSegmented(
                 Text(
                     opt,
                     fontSize = 16.sp,
-                    fontWeight = FontWeight.Bold,
+                    fontWeight = FontWeight.Medium,
                     fontFamily = GeistFamily,
                 )
             }
@@ -337,7 +337,7 @@ fun Eyebrow(text: String, modifier: Modifier = Modifier) {
         fontSize = 15.sp,
         letterSpacing = 0.sp,
         fontFamily = GeistFamily,
-        fontWeight = FontWeight.SemiBold,
+        fontWeight = FontWeight.Medium,
         modifier = modifier,
     )
 }
@@ -370,27 +370,22 @@ fun OpenDashRow(
         modifier = modifier
             .fillMaxWidth()
             .heightIn(min = 64.dp)
-            .clip(RoundedCornerShape(16.dp))
+            .clip(RoundedCornerShape(8.dp))
             .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
-            .padding(vertical = 12.dp, horizontal = 6.dp),
+            .padding(vertical = 12.dp, horizontal = 8.dp),
     ) {
         if (icon != null) {
-            Box(
-                contentAlignment = Alignment.Center,
-                modifier = Modifier
-                    .size(46.dp)
-                    .clip(RoundedCornerShape(16.dp))
-                    .background(iconBg)
-                    .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(16.dp)),
-            ) {
-                Icon(icon, contentDescription = null, tint = iconFg, modifier = Modifier.size(24.dp))
-            }
-            Spacer(Modifier.width(14.dp))
+            Icon(
+                icon, contentDescription = null,
+                tint = if (iconTone == IconTone.Neutral || iconTone == IconTone.Gold) MaterialTheme.colorScheme.onSurfaceVariant else iconFg,
+                modifier = Modifier.size(24.dp),
+            )
+            Spacer(Modifier.width(16.dp))
         }
         Column(Modifier.weight(1f)) {
             Text(
-                title, color = MaterialTheme.colorScheme.onSurface, fontSize = 17.sp, fontWeight = FontWeight.SemiBold,
-                fontFamily = GeistFamily, letterSpacing = (-0.15).sp,
+                title, color = MaterialTheme.colorScheme.onSurface, fontSize = 17.sp, fontWeight = FontWeight.Medium,
+                fontFamily = GeistFamily,
                 maxLines = 1, overflow = TextOverflow.Ellipsis,
             )
             if (sub != null) {
@@ -403,7 +398,7 @@ fun OpenDashRow(
                     Text(
                         right,
                         color = if (accentRight) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
-                        fontSize = 16.sp, fontWeight = FontWeight.SemiBold,
+                        fontSize = 16.sp, fontWeight = FontWeight.Normal,
                         fontFamily = GeistMonoFamily,
                     )
                 }
@@ -453,19 +448,17 @@ fun ScreenHeader(
                     Text(
                         "Aditya Dash",
                         color = MaterialTheme.colorScheme.onSurface, fontFamily = GeistFamily,
-                        fontWeight = FontWeight.Bold, fontSize = 26.sp,
-                        letterSpacing = (-0.4).sp,
+                        fontWeight = FontWeight.Medium, fontSize = 18.sp,
                     )
-                    Spacer(Modifier.width(8.dp))
-                    Box(Modifier.size(6.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primary))
+
                 }
             } else {
                 Column {
-                    if (eyebrow != null) Eyebrow(eyebrow, Modifier.padding(bottom = 3.dp))
+                    if (eyebrow != null) Eyebrow(eyebrow, Modifier.padding(bottom = 4.dp))
                     if (title != null) {
                         Text(
-                            title, color = MaterialTheme.colorScheme.onSurface, fontSize = 30.sp,
-                            fontWeight = FontWeight.Bold, fontFamily = GeistFamily,
+                            title, color = MaterialTheme.colorScheme.onSurface, fontSize = 28.sp,
+                            fontWeight = FontWeight.Medium, fontFamily = GeistFamily,
                             letterSpacing = 0.sp,
                         )
                     }

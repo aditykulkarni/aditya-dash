@@ -322,7 +322,7 @@ private fun OpenDashBottomNav(
                     Text(
                         tab.label,
                         fontSize = 13.sp,
-                        fontWeight = FontWeight.Bold,
+                        fontWeight = FontWeight.Medium,
                         fontFamily = GeistFamily,
                     )
                 },

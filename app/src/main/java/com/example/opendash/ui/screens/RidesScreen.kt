@@ -44,7 +44,7 @@ fun RidesScreen(ridesViewModel: RidesViewModel = viewModel()) {
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(18.dp)
+            .padding(20.dp)
             .padding(bottom = 24.dp),
     ) {
         ScreenHeader(eyebrow = "Telemetry", title = "Ride history")
@@ -53,7 +53,7 @@ fun RidesScreen(ridesViewModel: RidesViewModel = viewModel()) {
             EmptyRides()
         } else {
             RideTotals(rides)
-            Spacer(Modifier.height(14.dp))
+            Spacer(Modifier.height(16.dp))
             rides.forEach { ride ->
                 RideCard(ride, onDelete = { ridesViewModel.deleteRide(ride) })
                 Spacer(Modifier.height(12.dp))
@@ -66,7 +66,7 @@ fun RidesScreen(ridesViewModel: RidesViewModel = viewModel()) {
 private fun RideTotals(rides: List<Ride>) {
     val totalKm = rides.sumOf { it.distanceKm }
     val totalSec = rides.sumOf { it.durationSec }
-    OpenDashCard(modifier = Modifier.fillMaxWidth(), padding = 18.dp) {
+    OpenDashCard(modifier = Modifier.fillMaxWidth(), padding = 20.dp) {
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             Stat("${rides.size}", "rides")
             Stat("%.0f".format(totalKm), "km total")
@@ -78,7 +78,7 @@ private fun RideTotals(rides: List<Ride>) {
 @Composable
 private fun Stat(value: String, label: String) {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(value, color = Gold, fontSize = 22.sp, fontWeight = FontWeight.Bold, fontFamily = GeistFamily)
+        Text(value, color = Gold, fontSize = 22.sp, fontWeight = FontWeight.Medium, fontFamily = GeistFamily)
         Text(label, color = TextLo, fontSize = 14.sp, fontFamily = GeistFamily)
     }
 }
@@ -98,17 +98,17 @@ private fun RideCard(ride: Ride, onDelete: () -> Unit) {
                     modifier = Modifier.size(64.dp).clip(RoundedCornerShape(20.dp)).background(Surf2),
                 ) {
                     if (track.size >= 2) TrackSketch(track, Modifier.fillMaxSize().padding(8.dp))
-                    else Icon(OpenDashIcons.Route, contentDescription = null, tint = TextLo, modifier = Modifier.size(22.dp))
+                    else Icon(OpenDashIcons.Route, contentDescription = null, tint = TextLo, modifier = Modifier.size(24.dp))
                 }
-                Spacer(Modifier.width(14.dp))
+                Spacer(Modifier.width(16.dp))
                 Column(Modifier.weight(1f)) {
-                    Text(fmtDate(ride.startMs), color = TextHi, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, fontFamily = GeistFamily)
+                    Text(fmtDate(ride.startMs), color = TextHi, fontSize = 15.sp, fontWeight = FontWeight.Medium, fontFamily = GeistFamily)
                     Text(
                         "${fmtTime(ride.startMs)} – ${fmtTime(ride.endMs)}",
                         color = TextLo, fontSize = 14.sp, fontFamily = GeistFamily,
                     )
                 }
-                Text("%.1f km".format(ride.distanceKm), color = Gold, fontSize = 18.sp, fontWeight = FontWeight.Bold, fontFamily = GeistFamily)
+                Text("%.1f km".format(ride.distanceKm), color = Gold, fontSize = 18.sp, fontWeight = FontWeight.Medium, fontFamily = GeistFamily)
             }
             Spacer(Modifier.height(12.dp))
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
@@ -117,7 +117,7 @@ private fun RideCard(ride: Ride, onDelete: () -> Unit) {
                 MiniStat("%.0f km/h".format(ride.maxSpeedKmh), "max")
                 Box(
                     contentAlignment = Alignment.Center,
-                    modifier = Modifier.size(34.dp).clip(CircleShape).background(Surf2)
+                    modifier = Modifier.size(36.dp).clip(CircleShape).background(Surf2)
                         .clickable { onDelete() },
                 ) {
                     Icon(OpenDashIcons.X, contentDescription = "Delete ride", tint = TextLo, modifier = Modifier.size(16.dp))
@@ -130,7 +130,7 @@ private fun RideCard(ride: Ride, onDelete: () -> Unit) {
 @Composable
 private fun MiniStat(value: String, label: String) {
     Column(horizontalAlignment = Alignment.Start) {
-        Text(value, color = TextHi, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, fontFamily = GeistFamily)
+        Text(value, color = TextHi, fontSize = 16.sp, fontWeight = FontWeight.Medium, fontFamily = GeistFamily)
         Text(label, color = TextLo, fontSize = 13.sp, fontFamily = GeistFamily)
     }
 }
@@ -167,13 +167,13 @@ private fun EmptyRides() {
                 contentAlignment = Alignment.Center,
                 modifier = Modifier.size(56.dp).clip(CircleShape).background(Surf2),
             ) {
-                Icon(OpenDashIcons.Route, contentDescription = null, tint = TextLo, modifier = Modifier.size(26.dp))
+                Icon(OpenDashIcons.Route, contentDescription = null, tint = TextLo, modifier = Modifier.size(28.dp))
             }
-            Spacer(Modifier.height(14.dp))
-            Text("No rides recorded yet", color = TextHi, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, fontFamily = GeistFamily)
-            Spacer(Modifier.height(6.dp))
+            Spacer(Modifier.height(16.dp))
+            Text("No rides recorded yet", color = TextHi, fontSize = 15.sp, fontWeight = FontWeight.Medium, fontFamily = GeistFamily)
+            Spacer(Modifier.height(8.dp))
             Text(
-                "Connect to your dash to start a ride — it's saved automatically when you disconnect.",
+                "Connect to the dash to start a ride. It is saved when you disconnect.",
                 color = TextLo, fontSize = 15.sp,
                 modifier = Modifier.padding(horizontal = 8.dp),
             )

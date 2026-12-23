@@ -179,26 +179,26 @@ fun SettingsScreen(
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
             .verticalScroll(rememberScrollState())
-            .padding(18.dp)
+            .padding(20.dp)
             .padding(bottom = 24.dp),
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.fillMaxWidth().padding(bottom = 22.dp, top = 10.dp),
+            modifier = Modifier.fillMaxWidth().padding(bottom = 24.dp, top = 12.dp),
         ) {
             if (page == MorePage.SETTINGS) {
                 OpenDashIconBtn(
                     icon = OpenDashIcons.ChevronLeft,
                     onClick = { page = MorePage.ROOT },
                     contentDescription = "Back",
-                    modifier = Modifier.padding(end = 10.dp),
+                    modifier = Modifier.padding(end = 12.dp),
                 )
             }
             Text(
                 page.title,
                 color = MaterialTheme.colorScheme.onBackground,
                 fontSize = 28.sp,
-                fontWeight = FontWeight.Bold,
+                fontWeight = FontWeight.Medium,
                 fontFamily = GeistFamily,
                 modifier = Modifier.weight(1f),
             )
@@ -208,9 +208,9 @@ fun SettingsScreen(
             // The last crash, if any, so it can be sent on for fixing.
             var crashText by remember { mutableStateOf(com.example.opendash.util.CrashLog.read(ctx)) }
             crashText?.let { crash ->
-                SettingsGroup(padding = 14.dp) {
-                    Text("The app closed unexpectedly last time", color = MaterialTheme.colorScheme.onSurface, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, fontFamily = GeistFamily)
-                    Text(crash.lineSequence().drop(4).firstOrNull().orEmpty(), color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 14.sp, maxLines = 3, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(vertical = 6.dp))
+                SettingsGroup(padding = 16.dp) {
+                    Text("The app closed unexpectedly last time", color = MaterialTheme.colorScheme.onSurface, fontSize = 16.sp, fontWeight = FontWeight.Medium, fontFamily = GeistFamily)
+                    Text(crash.lineSequence().drop(4).firstOrNull().orEmpty(), color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 14.sp, maxLines = 3, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(vertical = 8.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         OpenDashBtn(
                             "Share details",
@@ -234,62 +234,62 @@ fun SettingsScreen(
             }
 
             SectionLabel("General")
-            SettingsGroup(padding = 6.dp) {
+            SettingsGroup(padding = 8.dp) {
                 MoreRow(OpenDashIcons.Gear, "Settings", "Google Maps key, voice commands, connection, wallpaper", onClick = { page = MorePage.SETTINGS })
-                SettingsDivider(Modifier.padding(horizontal = 6.dp))
+                SettingsDivider(Modifier.padding(horizontal = 8.dp))
                 MoreRow(OpenDashIcons.Dash, "About", "Aditya Dash v${BuildConfig.VERSION_NAME}", onClick = { page = MorePage.ABOUT })
-                SettingsDivider(Modifier.padding(horizontal = 6.dp))
+                SettingsDivider(Modifier.padding(horizontal = 8.dp))
                 MoreRow(OpenDashIcons.Bell, "Help", "Connection and dash wallpaper guidance", onClick = { page = MorePage.HELP })
-                SettingsDivider(Modifier.padding(horizontal = 6.dp))
+                SettingsDivider(Modifier.padding(horizontal = 8.dp))
                 MoreRow(OpenDashIcons.Lock, "Terms & Conditions", "Usage terms", onClick = { page = MorePage.TERMS })
-                SettingsDivider(Modifier.padding(horizontal = 6.dp))
+                SettingsDivider(Modifier.padding(horizontal = 8.dp))
                 MoreRow(OpenDashIcons.Flag, "License", "Open source notices", onClick = { page = MorePage.LICENSE })
-                SettingsDivider(Modifier.padding(horizontal = 6.dp))
-                MoreRow(OpenDashIcons.Cal, "Changelog", "1.5: Sunlight Black look, bigger buttons and text", last = true, onClick = { page = MorePage.CHANGELOG })
+                SettingsDivider(Modifier.padding(horizontal = 8.dp))
+                MoreRow(OpenDashIcons.Cal, "Changelog", "1.6: quieter graphite look, amber only when the dash is live", last = true, onClick = { page = MorePage.CHANGELOG })
             }
             return@Column
         }
 
         // Account card
         SectionLabel("Account")
-        SettingsGroup(padding = 14.dp) {
+        SettingsGroup(padding = 16.dp) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 SettingsIconBubble(OpenDashIcons.Person)
-                Spacer(Modifier.width(14.dp))
+                Spacer(Modifier.width(16.dp))
                 Column(Modifier.weight(1f)) {
                     auth.displayName?.takeIf { it.isNotBlank() }?.let {
-                        Text(it, color = MaterialTheme.colorScheme.onSurface, fontSize = 15.5.sp, fontWeight = FontWeight.SemiBold, fontFamily = GeistFamily)
+                        Text(it, color = MaterialTheme.colorScheme.onSurface, fontSize = 15.5.sp, fontWeight = FontWeight.Medium, fontFamily = GeistFamily)
                     }
-                    Text(email, color = if (auth.displayName.isNullOrBlank()) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant, fontSize = if (auth.displayName.isNullOrBlank()) 15.5.sp else 12.5.sp, fontWeight = if (auth.displayName.isNullOrBlank()) FontWeight.SemiBold else FontWeight.Normal, fontFamily = GeistFamily, modifier = Modifier.padding(top = 2.dp))
+                    Text(email, color = if (auth.displayName.isNullOrBlank()) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant, fontSize = if (auth.displayName.isNullOrBlank()) 15.5.sp else 12.5.sp, fontWeight = if (auth.displayName.isNullOrBlank()) FontWeight.Medium else FontWeight.Normal, fontFamily = GeistFamily, modifier = Modifier.padding(top = 2.dp))
                 }
                 Icon(OpenDashIcons.ChevronRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(20.dp))
             }
         }
 
         SectionLabel("Connection")
-        SettingsGroup(padding = 6.dp) {
+        SettingsGroup(padding = 8.dp) {
             SettingRow(OpenDashIcons.Bt, "Tripper Dash",
                 sub = when (conn) { ConnectionState.Connected -> "Connected"; ConnectionState.Searching -> "Connecting…"; ConnectionState.Offline -> "Not connected" },
                 control = { OpenDashChip(if (conn == ConnectionState.Connected) "Linked" else "Off", if (conn == ConnectionState.Connected) ChipTone.Gold else ChipTone.Off, dot = true) })
-            SettingsDivider(Modifier.padding(horizontal = 6.dp))
+            SettingsDivider(Modifier.padding(horizontal = 8.dp))
             SettingRow(OpenDashIcons.Sync, "Auto-connect on start", "Link when the bike is near",
                 control = { SettingsToggle(autoConnect) { autoConnect = it } })
-            SettingsDivider(Modifier.padding(horizontal = 6.dp))
+            SettingsDivider(Modifier.padding(horizontal = 8.dp))
             SettingRow(OpenDashIcons.Zap, "Stream quality", "Balanced · saves battery",
-                control = { Icon(OpenDashIcons.ChevronRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(26.dp)) }, last = true)
+                control = { Icon(OpenDashIcons.ChevronRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(28.dp)) }, last = true)
         }
 
         SectionLabel("During a ride")
-        SettingsGroup(padding = 6.dp) {
+        SettingsGroup(padding = 8.dp) {
             SettingRow(OpenDashIcons.Power, "Turn phone screen off", "Map keeps streaming to the dash",
                 control = { SettingsToggle(screenOff) { screenOff = it } })
-            SettingsDivider(Modifier.padding(horizontal = 6.dp))
+            SettingsDivider(Modifier.padding(horizontal = 8.dp))
             SettingRow(OpenDashIcons.Dash, "Keep dash awake", "Prevent Tripper sleep",
                 control = { SettingsToggle(keepAwake) { keepAwake = it } }, last = true)
         }
 
         SectionLabel("Media & calls on dash")
-        SettingsGroup(padding = 6.dp) {
+        SettingsGroup(padding = 8.dp) {
             SettingRow(
                 OpenDashIcons.Bell,
                 "Now playing & caller cards",
@@ -311,7 +311,7 @@ fun SettingsScreen(
                     }
                 },
             )
-            SettingsDivider(Modifier.padding(horizontal = 6.dp))
+            SettingsDivider(Modifier.padding(horizontal = 8.dp))
             SettingRow(
                 OpenDashIcons.Bt,
                 "Answer calls from joystick",
@@ -331,7 +331,7 @@ fun SettingsScreen(
         }
 
         SectionLabel("Theming")
-        SettingsGroup(padding = 6.dp) {
+        SettingsGroup(padding = 8.dp) {
             Box(Modifier.fillMaxWidth()) {
                 SettingRow(
                     icon = OpenDashIcons.Palette,
@@ -342,7 +342,7 @@ fun SettingsScreen(
                             OpenDashIcons.ChevronRight,
                             contentDescription = "Choose theme",
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.size(18.dp),
+                            modifier = Modifier.size(20.dp),
                         )
                     },
                     last = true,
@@ -358,7 +358,7 @@ fun SettingsScreen(
                     OpenDashThemeVariants.forEach { variant ->
                         DropdownMenuItem(
                             modifier = Modifier
-                                .padding(horizontal = 7.dp, vertical = 4.dp)
+                                .padding(horizontal = 8.dp, vertical = 4.dp)
                                 .clip(RoundedCornerShape(16.dp))
                                 .background(MaterialTheme.colorScheme.surfaceContainer)
                                 .border(
@@ -371,7 +371,7 @@ fun SettingsScreen(
                                     Text(
                                         variant.name,
                                         color = MaterialTheme.colorScheme.onSurface,
-                                        fontWeight = FontWeight.SemiBold,
+                                        fontWeight = FontWeight.Medium,
                                         fontFamily = GeistFamily,
                                     )
                                     Text(
@@ -382,13 +382,13 @@ fun SettingsScreen(
                                         overflow = TextOverflow.Ellipsis,
                                     )
                                     Row(
-                                        horizontalArrangement = Arrangement.spacedBy(5.dp),
-                                        modifier = Modifier.padding(top = 6.dp),
+                                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                                        modifier = Modifier.padding(top = 8.dp),
                                     ) {
                                         variant.colors.forEach { color ->
                                             Box(
                                                 Modifier
-                                                    .size(15.dp)
+                                                    .size(16.dp)
                                                     .clip(CircleShape)
                                                     .background(color)
                                                     .border(
@@ -421,10 +421,10 @@ fun SettingsScreen(
         }
 
         SectionLabel("Dash Wallpaper")
-        SettingsGroup(padding = 14.dp) {
+        SettingsGroup(padding = 16.dp) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 SettingsIconBubble(OpenDashIcons.Moon)
-                Spacer(Modifier.width(14.dp))
+                Spacer(Modifier.width(16.dp))
                 Column(Modifier.weight(1f)) {
                     Text(
                         when {
@@ -435,7 +435,7 @@ fun SettingsScreen(
                         },
                         color = MaterialTheme.colorScheme.onSurface,
                         fontSize = 16.sp,
-                        fontWeight = FontWeight.SemiBold,
+                        fontWeight = FontWeight.Medium,
                         fontFamily = GeistFamily,
                     )
                     Text(
@@ -451,11 +451,11 @@ fun SettingsScreen(
                     error,
                     color = Alert,
                     fontSize = 14.sp,
-                    modifier = Modifier.padding(top = 10.dp),
+                    modifier = Modifier.padding(top = 12.dp),
                 )
             }
             if (pendingWallpaperPreview != null) {
-                Spacer(Modifier.height(14.dp))
+                Spacer(Modifier.height(16.dp))
                 DashCropPreview(
                     image = pendingWallpaperPreview!!,
                     horizontalBias = cropX,
@@ -470,13 +470,13 @@ fun SettingsScreen(
                     onSelect = { fitMode = it.toWallpaperFit() },
                     modifier = Modifier.fillMaxWidth(),
                 )
-                Spacer(Modifier.height(10.dp))
+                Spacer(Modifier.height(12.dp))
                 Eyebrow("Horizontal position")
                 Slider(value = cropX, onValueChange = { cropX = it }, valueRange = -1f..1f)
                 Eyebrow("Vertical position")
                 Slider(value = cropY, onValueChange = { cropY = it }, valueRange = -1f..1f)
             } else if (wallpaperPreview != null) {
-                Spacer(Modifier.height(14.dp))
+                Spacer(Modifier.height(16.dp))
                 DashCropPreview(
                     image = wallpaperPreview,
                     horizontalBias = dashUi.wallpaperCropX,
@@ -499,8 +499,8 @@ fun SettingsScreen(
                     showGuide = true,
                 )
             }
-            Spacer(Modifier.height(14.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Spacer(Modifier.height(16.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 if (pendingWallpaperPreview != null && pendingWallpaperUri != null) {
                     OpenDashBtn(
                         if (pendingWallpaperUri == null) "Save edit" else "Save crop",
@@ -610,12 +610,12 @@ fun SettingsScreen(
         }
 
         SectionLabel("Google Maps & voice commands")
-        SettingsGroup(padding = 14.dp) {
+        SettingsGroup(padding = 16.dp) {
             MapAndVoiceSettings(dashViewModel)
         }
 
         SectionLabel("Voice & guidance")
-        SettingsGroup(padding = 14.dp) {
+        SettingsGroup(padding = 16.dp) {
             OpenDashSegmented(listOf("Off", "Chime", "Full TTS"), voice, {
                 voiceManager.setMode(when (it) {
                     "Off"      -> com.example.opendash.dash.nav.VoiceMode.OFF
@@ -630,12 +630,12 @@ fun SettingsScreen(
         }
 
         SectionLabel("Units")
-        SettingsGroup(padding = 14.dp) {
+        SettingsGroup(padding = 16.dp) {
             OpenDashSegmented(listOf("Kilometres", "Miles"), units, { units = it }, Modifier.fillMaxWidth())
         }
 
         SectionLabel("Sync")
-        SettingsGroup(padding = 6.dp) {
+        SettingsGroup(padding = 8.dp) {
             val (syncTitle, syncSub) = when {
                 !auth.syncAvailable -> "Local only" to "Add your own Firebase project to sync across devices"
                 auth.isSignedIn     -> "Synced" to (auth.email ?: "Signed in")
@@ -650,7 +650,7 @@ fun SettingsScreen(
                 }, last = true)
         }
 
-        Spacer(Modifier.height(22.dp))
+        Spacer(Modifier.height(24.dp))
 
         if (auth.isSignedIn) {
             OpenDashBtn(
@@ -661,13 +661,13 @@ fun SettingsScreen(
                 size = BtnSize.Md,
                 modifier = Modifier.fillMaxWidth(),
             )
-            Spacer(Modifier.height(6.dp))
+            Spacer(Modifier.height(8.dp))
         }
 
         Text(
             "Aditya Dash v${BuildConfig.VERSION_NAME} · ${if (!auth.syncAvailable) "local only" else if (auth.isSignedIn) "sync on" else "sync off"}",
             color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp, fontFamily = GeistMonoFamily,
-            modifier = Modifier.align(Alignment.CenterHorizontally).padding(top = 10.dp),
+            modifier = Modifier.align(Alignment.CenterHorizontally).padding(top = 12.dp),
         )
     }
 }
@@ -691,14 +691,9 @@ private fun SettingsGroup(
 
 @Composable
 private fun SettingsIconBubble(icon: ImageVector, modifier: Modifier = Modifier) {
-    Box(
-        contentAlignment = Alignment.Center,
-        modifier = modifier
-            .size(46.dp)
-            .clip(CircleShape)
-            .background(MaterialTheme.colorScheme.primaryContainer),
-    ) {
-        Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(21.dp))
+    // A plain icon in a fixed-width column so every label starts on one line.
+    Box(contentAlignment = Alignment.Center, modifier = Modifier.size(24.dp)) {
+        Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(24.dp))
     }
 }
 
@@ -730,7 +725,7 @@ private fun MoreRow(
     sub: String,
     last: Boolean = false,
     control: @Composable () -> Unit = {
-        Icon(OpenDashIcons.ChevronRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(26.dp))
+        Icon(OpenDashIcons.ChevronRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(28.dp))
     },
     onClick: (() -> Unit)? = null,
 ) {
@@ -786,14 +781,14 @@ private fun MoreInformationPage(page: MorePage, onBack: () -> Unit) {
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
             .verticalScroll(rememberScrollState())
-            .padding(18.dp)
+            .padding(20.dp)
             .padding(bottom = 24.dp),
     ) {
         ScreenHeader(title = page.title, onBack = onBack)
         sections.forEach { (title, body) ->
             SettingsGroup(modifier = Modifier.padding(bottom = 12.dp), padding = 16.dp) {
-                Text(title, color = MaterialTheme.colorScheme.onSurface, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, fontFamily = GeistFamily)
-                Text(body, color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 15.sp, modifier = Modifier.padding(top = 6.dp))
+                Text(title, color = MaterialTheme.colorScheme.onSurface, fontSize = 16.sp, fontWeight = FontWeight.Medium, fontFamily = GeistFamily)
+                Text(body, color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 15.sp, modifier = Modifier.padding(top = 8.dp))
             }
         }
     }
@@ -805,9 +800,9 @@ private fun SectionLabel(label: String) {
         label,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         fontSize = 17.sp,
-        fontWeight = FontWeight.SemiBold,
+        fontWeight = FontWeight.Medium,
         fontFamily = GeistFamily,
-        modifier = Modifier.padding(top = 24.dp, bottom = 10.dp, start = 4.dp),
+        modifier = Modifier.padding(top = 24.dp, bottom = 12.dp, start = 4.dp),
     )
 }
 
@@ -826,12 +821,12 @@ private fun SettingRow(
             .fillMaxWidth()
             .heightIn(min = 68.dp)
             .let { if (onClick != null) it.clickable(onClick = onClick) else it }
-            .padding(horizontal = 14.dp, vertical = 12.dp),
+            .padding(horizontal = 16.dp, vertical = 12.dp),
     ) {
-        SettingsIconBubble(icon, modifier = Modifier.size(46.dp))
-        Spacer(Modifier.width(14.dp))
+        SettingsIconBubble(icon)
+        Spacer(Modifier.width(16.dp))
         Column(Modifier.weight(1f)) {
-            Text(title, color = MaterialTheme.colorScheme.onSurface, fontSize = 17.sp, fontWeight = FontWeight.SemiBold, fontFamily = GeistFamily)
+            Text(title, color = MaterialTheme.colorScheme.onSurface, fontSize = 17.sp, fontWeight = FontWeight.Medium, fontFamily = GeistFamily)
             if (sub != null) Text(sub, color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 15.sp, modifier = Modifier.padding(top = 2.dp), maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
         control()
@@ -968,7 +963,7 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawDashVisibilityG
         useCenter = false,
         topLeft = Offset(visibleRect.left, visibleRect.top),
         size = Size(visibleRect.width, visibleRect.height),
-        style = Stroke(width = 3.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round),
+        style = Stroke(width = 4.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round),
     )
     drawLine(
         color = Gold.copy(alpha = 0.7f),

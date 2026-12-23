@@ -59,7 +59,7 @@ fun VehiclesScreen() {
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(18.dp)
+            .padding(20.dp)
             .padding(bottom = 24.dp),
     ) {
         ScreenHeader(title = "Vehicles")
@@ -67,7 +67,7 @@ fun VehiclesScreen() {
         SectionTitle("My Vehicles")
         OpenDashCard(modifier = Modifier.fillMaxWidth(), padding = 16.dp) {
             vehicles.forEachIndexed { index, vehicle ->
-                if (index > 0) OpenDashDivider(Modifier.padding(vertical = 14.dp))
+                if (index > 0) OpenDashDivider(Modifier.padding(vertical = 16.dp))
                 VehicleBlock(
                     vehicle = vehicle,
                     active = vehicle.id == activeVehicleId,
@@ -77,7 +77,7 @@ fun VehiclesScreen() {
             }
         }
 
-        Spacer(Modifier.height(14.dp))
+        Spacer(Modifier.height(16.dp))
         OpenDashBtn(
             "Add vehicle",
             onClick = { addingVehicle = true },
@@ -129,7 +129,7 @@ private fun SectionTitle(label: String) {
         fontSize = 18.sp,
         fontWeight = FontWeight.Medium,
         fontFamily = GeistFamily,
-        modifier = Modifier.padding(top = 22.dp, bottom = 10.dp, start = 2.dp),
+        modifier = Modifier.padding(top = 24.dp, bottom = 12.dp, start = 2.dp),
     )
 }
 
@@ -141,12 +141,12 @@ private fun VehicleBlock(
     onEdit: () -> Unit,
 ) {
     Row(verticalAlignment = Alignment.Top) {
-        Icon(OpenDashIcons.Motor, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(30.dp).padding(top = 5.dp))
-        Spacer(Modifier.width(14.dp))
+        Icon(OpenDashIcons.Motor, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(32.dp).padding(top = 4.dp))
+        Spacer(Modifier.width(16.dp))
         Column(Modifier.weight(1f)) {
-            Text(vehicle.title, color = MaterialTheme.colorScheme.primary, fontSize = 16.5.sp, fontWeight = FontWeight.SemiBold, fontFamily = GeistFamily)
+            Text(vehicle.title, color = MaterialTheme.colorScheme.primary, fontSize = 16.5.sp, fontWeight = FontWeight.Medium, fontFamily = GeistFamily)
             if (vehicle.nickname.isNotBlank()) Text(vehicle.nickname, color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 15.sp, modifier = Modifier.padding(top = 2.dp))
-            Spacer(Modifier.height(14.dp))
+            Spacer(Modifier.height(16.dp))
             VehicleMeta("PUC", vehicle.puc, alert = vehicle.puc.isProblemValue())
             VehicleMeta("Insurance", vehicle.insurance, alert = vehicle.insurance.isProblemValue())
             VehicleMeta("Service", vehicle.service)
@@ -163,14 +163,14 @@ private fun VehicleBlock(
                 )
             }
         }
-        OpenDashIconBtn(OpenDashIcons.Edit, onClick = onEdit, size = 34.dp)
+        OpenDashIconBtn(OpenDashIcons.Edit, onClick = onEdit, size = 36.dp)
     }
 }
 
 @Composable
 private fun VehicleMeta(label: String, value: String, alert: Boolean = false) {
     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(vertical = 4.dp)) {
-        Text(label, color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 15.sp, modifier = Modifier.width(90.dp))
+        Text(label, color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 15.sp, modifier = Modifier.width(92.dp))
         Text(":", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 15.sp)
         Spacer(Modifier.width(8.dp))
         Text(value, color = if (alert) Alert else MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 15.sp)
