@@ -33,6 +33,7 @@ class DashEncoder(private val onEncodedData: (ByteArray, Boolean) -> Unit) {
         const val BITRATE = 200_000
         private const val MIME = MediaFormat.MIMETYPE_VIDEO_AVC
         private const val DRAIN_TIMEOUT_US = 10_000L
+        private const val FIRST_FRAME_TIMEOUT_US = 60_000L
         private const val TAG = "DashEncoder"
     }
 
@@ -50,6 +51,12 @@ class DashEncoder(private val onEncodedData: (ByteArray, Boolean) -> Unit) {
                 MediaCodecInfo.CodecProfileLevel.AVCProfileBaseline)
             setInteger(MediaFormat.KEY_LEVEL,
                 MediaCodecInfo.CodecProfileLevel.AVCLevel41)
+            // Hand each frame out as soon as it is encoded instead of holding a few back:
+            // at 2–4 fps every held frame is another 250–500 ms before the dash shows it.
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                setInteger(MediaFormat.KEY_LATENCY, 1)
+            }
+            setInteger(MediaFormat.KEY_PRIORITY, 0)   // realtime
         }
         // Prefer an explicit HARDWARE AVC encoder — a software fallback runs the
         // CPU hot, which is exactly what this whole project exists to avoid.
@@ -57,7 +64,15 @@ class DashEncoder(private val onEncodedData: (ByteArray, Boolean) -> Unit) {
         codec = (if (name != null) MediaCodec.createByCodecName(name)
                  else MediaCodec.createEncoderByType(MIME)).also { c ->
             DebugLog.i(TAG) { "Encoder: ${c.name}" }
-            c.configure(format, null, null, MediaCodec.CONFIGURE_FLAG_ENCODE)
+            try {
+                c.configure(format, null, null, MediaCodec.CONFIGURE_FLAG_ENCODE)
+            } catch (e: Exception) {
+                // An encoder that refuses the latency hints still works without them.
+                DebugLog.w(TAG) { "Encoder refused latency hints, retrying without" }
+                format.removeKey(MediaFormat.KEY_PRIORITY)
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) format.removeKey(MediaFormat.KEY_LATENCY)
+                c.configure(format, null, null, MediaCodec.CONFIGURE_FLAG_ENCODE)
+            }
             inputSurface = c.createInputSurface()
             c.start()
         }
@@ -95,12 +110,28 @@ class DashEncoder(private val onEncodedData: (ByteArray, Boolean) -> Unit) {
         }
     }
 
-    /** Pull all available encoded buffers; call after every [renderFrame]. */
+    /**
+     * Ask for the next frame to be a key frame, so a big change (the menu opening) is
+     * shown sharp in one frame rather than smeared over several low-bitrate P-frames.
+     */
+    fun requestKeyFrame() {
+        runCatching {
+            codec?.setParameters(android.os.Bundle().apply {
+                putInt(MediaCodec.PARAMETER_KEY_REQUEST_SYNC_FRAME, 0)
+            })
+        }
+    }
+
+    /**
+     * Pull all available encoded buffers; call after every [renderFrame]. Waits a little
+     * for the frame just drawn, so it goes out now and not one loop (up to 500 ms) later.
+     */
     fun drain() {
         val codec = codec ?: return
         val info = MediaCodec.BufferInfo()
+        var gotFrame = false
         while (true) {
-            val idx = codec.dequeueOutputBuffer(info, DRAIN_TIMEOUT_US)
+            val idx = codec.dequeueOutputBuffer(info, if (gotFrame) DRAIN_TIMEOUT_US else FIRST_FRAME_TIMEOUT_US)
             when {
                 idx == MediaCodec.INFO_TRY_AGAIN_LATER -> break
                 idx == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED -> Unit // SPS/PPS come as CODEC_CONFIG buffer
@@ -117,6 +148,7 @@ class DashEncoder(private val onEncodedData: (ByteArray, Boolean) -> Unit) {
                         onEncodedData(data, isKey)
                     }
                     codec.releaseOutputBuffer(idx, false)
+                    if ((info.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG) == 0) gotFrame = true
                     if ((info.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM) != 0) break
                 }
             }

@@ -8,6 +8,8 @@ data class NowPlaying(
     val album: String,
     val artist: String,
     val art: Bitmap? = null,
+    /** True for the plain card used when the player's title can't be read. */
+    val placeholder: Boolean = false,
 )
 
 data class IncomingCall(

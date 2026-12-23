@@ -23,7 +23,7 @@ class MediaInfoProvider(private val context: Context) {
     private val controllerCallback = object : MediaController.Callback() {
         override fun onMetadataChanged(metadata: MediaMetadata?) = publish()
         override fun onPlaybackStateChanged(state: PlaybackState?) = publish()
-        override fun onSessionDestroyed() = bind(null)
+        override fun onSessionDestroyed() = rebind()
     }
 
     private val sessionsCallback = MediaSessionManager.OnActiveSessionsChangedListener(::bind)
@@ -39,10 +39,18 @@ class MediaInfoProvider(private val context: Context) {
         }.onFailure { DebugLog.w(TAG) { "Media session binding failed: ${it.javaClass.simpleName}" } }
     }
 
+    /** Look again for the best player, e.g. after ours went away or another started. */
+    fun rebind() {
+        if (!isAccessGranted(context)) { bind(null); return }
+        runCatching { bind(sessionManager?.getActiveSessions(listenerComponent)) }
+            .onFailure { bind(null) }
+    }
+
     fun stop() {
         runCatching { sessionManager?.removeOnActiveSessionsChangedListener(sessionsCallback) }
         controller?.unregisterCallback(controllerCallback)
         controller = null
+        sawMusic = false
         _nowPlaying.value = null
     }
 
@@ -60,18 +68,58 @@ class MediaInfoProvider(private val context: Context) {
     fun togglePlayPause(): Boolean {
         val c = controller
         if (c == null) {
+            val wasPlaying = isMusicActive()
             mediaKey(android.view.KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE)
-            val am = context.getSystemService(android.media.AudioManager::class.java)
-            return am?.isMusicActive != true   // it was playing → now paused, and the reverse
+            sawMusic = true
+            return !wasPlaying
         }
         val playing = c.playbackState?.state == PlaybackState.STATE_PLAYING
-        runCatching { if (playing) c.transportControls.pause() else c.transportControls.play() }
+        val sent = runCatching { if (playing) c.transportControls.pause() else c.transportControls.play() }.isSuccess
+        // A player that ignores its session (or has gone) still answers the headset key.
+        if (!sent) mediaKey(android.view.KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE)
         return !playing
+    }
+
+    /** True while any app is playing audio, with or without notification access. */
+    fun isMusicActive(): Boolean {
+        controller?.playbackState?.state?.let { return it == PlaybackState.STATE_PLAYING }
+        return context.getSystemService(android.media.AudioManager::class.java)?.isMusicActive == true
+    }
+
+    /** Music has been heard this session, so the joystick should steer it. */
+    @Volatile private var sawMusic = false
+    private var audioSeconds = 0
+
+    /**
+     * Called about once a second while streaming.
+     *
+     * With notification access: if some app is playing but the player we hold is not,
+     * switch to the one that is (otherwise play/pause and skip go to the wrong app).
+     *
+     * Without it there is no title to read, so the dash never learns that music exists
+     * and its own music screen says "start media from phone". Once music has played,
+     * publish a plain "Phone music" card so the dash and the joystick treat music as
+     * present.
+     */
+    fun poll() {
+        val am = context.getSystemService(android.media.AudioManager::class.java)
+        val audioPlaying = am?.isMusicActive == true
+        val c = controller
+        if (c != null) {
+            if (audioPlaying && c.playbackState?.state != PlaybackState.STATE_PLAYING) rebind()
+            return
+        }
+        if (isAccessGranted(context) && audioPlaying) { rebind(); if (controller != null) return }
+        // Spoken turn prompts also count as "music", so wait for ~6 s of sound first.
+        audioSeconds = if (audioPlaying) audioSeconds + 1 else 0
+        if (audioSeconds >= 6) sawMusic = true
+        val next = if (sawMusic) NowPlaying(if (audioPlaying) "Phone music" else "Music paused", "", "", placeholder = true) else null
+        if (_nowPlaying.value != next) _nowPlaying.value = next
     }
 
     private fun control(key: Int, direct: (MediaController.TransportControls) -> Unit): Boolean {
         val c = controller
-        return if (c != null) runCatching { direct(c.transportControls); true }.getOrDefault(false)
+        return if (c != null) runCatching { direct(c.transportControls); true }.getOrElse { mediaKey(key) }
         else mediaKey(key)
     }
 
@@ -92,7 +140,10 @@ class MediaInfoProvider(private val context: Context) {
     }
 
     private fun bind(sessions: List<MediaController>?) {
-        val next = sessions?.firstOrNull()
+        // Prefer the player that is actually playing: the first session can be an idle
+        // app (a podcast app, YouTube) that then swallows every play/pause.
+        val next = sessions?.firstOrNull { it.playbackState?.state == PlaybackState.STATE_PLAYING }
+            ?: sessions?.firstOrNull()
         if (next?.sessionToken == controller?.sessionToken) {
             publish()
             return

@@ -113,6 +113,16 @@ class DashViewModel(app: Application) : AndroidViewModel(app) {
     private val extras = com.example.opendash.dash.DashExtras.get(app)
     private val phoneState = com.example.opendash.media.PhoneStateMonitor(app)
     @Volatile private var menuTouchedAt = 0L
+    /** Short line shown on the dash after each joystick press, so the rider sees what it did. */
+    @Volatile private var dashToast: String? = null
+    @Volatile private var dashToastUntil = 0L
+    /** Keep the full frame rate for a moment after a press so the answer shows at once. */
+    @Volatile private var interactiveUntil = 0L
+    @Volatile private var keyFrameWanted = false
+    /** Wakes the frame loop early, instead of waiting out its sleep. */
+    private val frameWake = kotlinx.coroutines.channels.Channel<Unit>(kotlinx.coroutines.channels.Channel.CONFLATED)
+    private var lastTrackTitle: String? = null
+    private var lastMediaPollAt = 0L
     @Volatile private var lastWeatherAt = 0L
 
     private var encoder: DashEncoder? = null
@@ -199,6 +209,8 @@ class DashViewModel(app: Application) : AndroidViewModel(app) {
         private const val BTN_RIGHT = 0x09
         private const val BTN_LEFT = 0x0A
         private const val MENU_IDLE_MS = 12_000L
+        private const val TOAST_MS = 1_800L
+        private const val INTERACTIVE_MS = 3_000L
         private const val WEATHER_EVERY_MS = 20 * 60_000L
     }
 
@@ -263,7 +275,7 @@ class DashViewModel(app: Application) : AndroidViewModel(app) {
         session.onButton = { btn ->
             val code = btn.toInt() and 0xFF
             val call = CallInfoProvider.incomingCall.value
-            val mediaActive = mediaInfo.nowPlaying.value != null
+            val mediaActive = mediaInfo.nowPlaying.value != null || mediaInfo.isMusicActive()
             val label = when {
                 call?.incoming == true && code == BTN_CALL_ANSWER -> {
                     answerCall(call)
@@ -324,6 +336,9 @@ class DashViewModel(app: Application) : AndroidViewModel(app) {
             // Always show the raw code too, so unmapped buttons (long presses) can be identified.
             val hex = "0x" + code.toString(16).uppercase().padStart(2, '0')
             _ui.value = _ui.value.copy(lastButton = if (label.startsWith("code ")) label else "$label ($hex)")
+            // And say it on the dash itself: which button, and what it did.
+            // Moving inside the open menu already shows on the menu itself.
+            if (label != "Menu up" && label != "Menu down") showDashToast("${buttonName(code)}  ·  $label")
         }
     }
 
@@ -342,8 +357,31 @@ class DashViewModel(app: Application) : AndroidViewModel(app) {
 
     private fun touchMenu() {
         menuTouchedAt = System.currentTimeMillis()
-        lastSignature = ""      // redraw on the next frame
-        camMoving = true
+        redrawNow()
+    }
+
+    /** Redraw now, send it as a clean key frame, and keep 4 fps for a moment. */
+    private fun redrawNow() {
+        lastSignature = ""
+        interactiveUntil = System.currentTimeMillis() + INTERACTIVE_MS
+        keyFrameWanted = true
+        frameWake.trySend(Unit)
+    }
+
+    private fun showDashToast(text: String) {
+        dashToast = text
+        dashToastUntil = System.currentTimeMillis() + TOAST_MS
+        redrawNow()
+    }
+
+    private fun buttonName(code: Int): String = when (code) {
+        BTN_UP -> "UP"
+        BTN_DOWN -> "DOWN"
+        BTN_LEFT -> "LEFT"
+        BTN_RIGHT -> "RIGHT"
+        BTN_PRESS -> "PRESS"
+        BTN_BACK -> "BACK"
+        else -> "0x" + code.toString(16).uppercase().padStart(2, '0')
     }
 
     private fun runMenuAction(action: com.example.opendash.dash.DashMenu.Action): String = when (action) {
@@ -818,6 +856,7 @@ class DashViewModel(app: Application) : AndroidViewModel(app) {
                     val bmp = frameBitmap
                     val enc = encoder
                     if (bmp != null && enc != null) {
+                        if (keyFrameWanted) { keyFrameWanted = false; enc.requestKeyFrame() }
                         enc.renderFrame { canvas -> canvas.drawBitmap(bmp, 0f, 0f, null) }
                         enc.drain()
                     }
@@ -846,7 +885,9 @@ class DashViewModel(app: Application) : AndroidViewModel(app) {
                     }
                 }
                 // Dynamic pacing: buttery while moving, throttled when stopped (power).
-                delay(1000L / (if (camMoving) FPS_MOVING else FPS_IDLE))
+                val fast = camMoving || System.currentTimeMillis() < interactiveUntil
+                // Sleep until the next frame is due, or until a joystick press wakes us.
+                withTimeoutOrNull(1000L / (if (fast) FPS_MOVING else FPS_IDLE)) { frameWake.receive() }
             }
         }
     }
@@ -861,6 +902,10 @@ class DashViewModel(app: Application) : AndroidViewModel(app) {
 
         if (menu.isOpen && System.currentTimeMillis() - menuTouchedAt > MENU_IDLE_MS) {
             menu.close(); lastSignature = ""
+        }
+        if (System.currentTimeMillis() - lastMediaPollAt > 1_000L) {
+            lastMediaPollAt = System.currentTimeMillis()
+            viewModelScope.launch(Dispatchers.Main) { mediaInfo.poll() }
         }
 
         val loc = location.location.value
@@ -1056,6 +1101,7 @@ class DashViewModel(app: Application) : AndroidViewModel(app) {
             append(if (r != null) r.geometry.size else 0)
             CallInfoProvider.incomingCall.value?.let { append(it.caller); append(it.incoming) }
             append(menu.signature())
+            append(visibleToast())
             append(com.example.opendash.media.MessageInfoProvider.visible()?.atMs ?: 0L)
             append(com.example.opendash.util.Weather.fresh()?.atMs ?: 0L)
         }
@@ -1167,6 +1213,9 @@ class DashViewModel(app: Application) : AndroidViewModel(app) {
         drawOverlays(canvas, bmp.width, bmp.height, google = googleActive)
     }
 
+    private fun visibleToast(): String? =
+        dashToast?.takeIf { System.currentTimeMillis() < dashToastUntil }
+
     /** Everything drawn over the map or wallpaper, back to front. */
     private fun drawOverlays(canvas: Canvas, width: Int, height: Int, google: Boolean) {
         if (google) drawGoogleTurnBanner(canvas, width)
@@ -1179,6 +1228,7 @@ class DashViewModel(app: Application) : AndroidViewModel(app) {
             )?.let { overlay.drawSpeedLimit(canvas, width, height, it) }
         }
         val call = CallInfoProvider.incomingCall.value
+        visibleToast()?.let { overlay.drawToast(canvas, width, height, it, top = menu.isOpen) }
         if (menu.isOpen && call?.incoming != true) {
             overlay.drawMenu(canvas, width, height, menu, System.currentTimeMillis())
             return
@@ -1406,6 +1456,11 @@ class DashViewModel(app: Application) : AndroidViewModel(app) {
         mediaObserveJob = viewModelScope.launch {
             launch {
                 mediaInfo.nowPlaying.collect { media ->
+                    // Name a new song on the dash for a moment (our own frame, not the dash's widget).
+                    if (media != null && !media.placeholder && media.title != lastTrackTitle && media.title.isNotBlank()) {
+                        showDashToast(listOf(media.title, media.artist).filter { it.isNotBlank() }.joinToString("  ·  "))
+                    }
+                    lastTrackTitle = media?.title
                     session.updateNowPlaying(
                         media?.title,
                         media?.album.orEmpty(),

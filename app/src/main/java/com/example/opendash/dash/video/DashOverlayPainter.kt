@@ -127,6 +127,21 @@ class DashOverlayPainter {
         canvas.drawText(fit(menu.hint(), gold, 196f), cx, bottom - 10f, gold)
     }
 
+    /**
+     * One short line naming the joystick button and what it did ("DOWN  ·  Menu"),
+     * or the song that just started. Bottom centre, or top centre above an open menu.
+     */
+    fun drawToast(canvas: Canvas, width: Int, height: Int, text: String, top: Boolean) {
+        val cx = width / 2f
+        val line = fit(text, white, 230f)
+        val w = white.measureText(line) + 28f
+        val y = if (top) 14f else height - 52f
+        canvas.drawRoundRect(cx - w / 2f, y, cx + w / 2f, y + 30f, 15f, 15f, bg)
+        white.textAlign = Paint.Align.CENTER
+        canvas.drawText(line, cx, y + 20f, white)
+        white.textAlign = Paint.Align.LEFT
+    }
+
     /** New message: who it is from and the first two lines. */
     fun drawMessage(canvas: Canvas, width: Int, height: Int, message: DashMessage) {
         val cx = width / 2f

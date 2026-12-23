@@ -40,8 +40,8 @@ android {
         applicationId = "com.aditya.dash"
         minSdk = 24
         targetSdk = 36
-        versionCode = 21
-        versionName = "1.6"
+        versionCode = 22
+        versionName = "1.7"
 
         buildConfigField(
             "String",

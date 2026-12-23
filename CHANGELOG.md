@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.7
+
+- Every joystick press now shows on the dash for a moment: which button, and what it did
+  (for example "DOWN · Menu" or "PRESS · Pause"). A new song is named the same way.
+- The dash menu and other button answers appear at once: a press wakes the frame loop,
+  the next frame is sent as a sharp key frame, the encoder no longer holds frames back,
+  and the stream stays at 4 fps for a few seconds after a press.
+- Music: play/pause and skip go to the app that is actually playing, fall back to the
+  headset media key when a player ignores its controls, and LEFT/RIGHT skip tracks
+  whenever music is playing, also in the lite build.
+- The lite build (no notification access) now tells the dash that phone music exists,
+  so the Tripper's own music screen has something to show.
+
 ## 1.3
 
 - Material 3 Expressive UI refresh across the app.
